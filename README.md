@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v23
+## Prototype v24
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -115,3 +115,9 @@ des panneaux plus jamais coupé en haut (centrage safe).
 V23 : bouton son flottant supprimé à la demande d'Antoine ; onglet
 PARAMÈTRES ajouté à côté de COMMENT JOUER au-dessus du titre, avec
 l'option Son (activé/coupé, choix sauvegardé).
+
+V24 : bonus LASER demandé par Antoine, en stock de tirs (son choix) :
+chaque achat donne 10 tirs (10 pièces en prix de test, vrai prix à
+fixer), canons visibles sur les ailes, double toucher (ou Espace) pour
+tirer, l'astéroïde devant est détruit sans point, 10 s de recharge
+entre chaque tir, stock et recharge affichés en jeu.

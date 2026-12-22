@@ -336,6 +336,13 @@
         <div class="status" id="status-double"></div></div>
         <button class="buy-btn" id="buy-double">10 🪙</button>
       </div>
+      <div class="shop-item">
+        <span class="ico">🔫</span>
+        <div class="txt"><div class="name">LASER</div>
+        <div class="desc">10 tirs. Double touche l'écran pour tirer : les lasers de tes ailes détruisent l'astéroïde devant toi. 10 s entre chaque tir.</div>
+        <div class="status" id="status-laser"></div></div>
+        <button class="buy-btn" id="buy-laser">10 🪙</button>
+      </div>
       <button id="shop-back" class="ghost-btn">RETOUR</button>
     </div>
   </div>
@@ -357,6 +364,7 @@
         <div><span class="ico">⭐</span><p>Chaque astéroïde esquivé rapporte 1 point… et te fait aller plus vite.</p></div>
         <div><span class="ico">💥</span><p>Un seul choc et c'est fini.</p></div>
         <div><span class="ico">🪙</span><p>Chaque partie rapporte des pièces : ton score, plus un bonus selon ta vitesse. Dépense-les dans la Boutique.</p></div>
+        <div><span class="ico">🔫</span><p>Avec le bonus Laser, double touche l'écran pour détruire l'astéroïde devant toi.</p></div>
         <div><span class="ico">❚❚</span><p>Le bouton en haut à gauche met la partie en pause.</p></div>
       </div>
       <button id="howto-back" class="ghost-btn">RETOUR</button>
@@ -402,7 +410,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v23</div>
+  <div id="version">PROTOTYPE v24</div>
 </div>
 
 <script>
@@ -456,11 +464,13 @@ let deathTimer = 0;
 let isNewRecord = false;
 
 /* ---------- Pièces et bonus (Boutique, prix fixés par Antoine) ---------- */
-const PRICES = { shrink: 10, shield: 10, slow: 10, double: 10 }; // PRIX DE TEST (Antoine, 22 déc.) — vrais prix à restaurer : 500/750/600/1000
+const PRICES = { shrink: 10, shield: 10, slow: 10, double: 10, laser: 10 }; // PRIX DE TEST (Antoine, 22 déc.) — vrais prix à restaurer : 500/750/600/1000, laser à fixer
 const DURATIONS = { shrink: 300, slow: 60, double: 300 }; // secondes de jeu
-let save = { coins: 0, shields: 0, shrinkT: 0, slowT: 0, doubleT: 0 };
+let save = { coins: 0, shields: 0, shrinkT: 0, slowT: 0, doubleT: 0, lasers: 0 };
 try { Object.assign(save, JSON.parse(localStorage.getItem('rocketDodgeSave') || '{}')); } catch (e) {}
 let invulnT = 0;
+let laserCooldown = 0; // secondes avant le prochain tir (10 s entre chaque tir)
+let beams = []; // faisceaux laser en cours d'affichage
 let lastCoinsGain = 0;
 function persist() { try { localStorage.setItem('rocketDodgeSave', JSON.stringify(save)); } catch (e) {} }
 function rocketScale() { return save.shrinkT > 0 ? 0.7 : 1; }
@@ -480,6 +490,7 @@ function refreshBonusLine() {
   if (save.slowT > 0) parts.push('🐌 ' + fmtTime(save.slowT));
   if (save.doubleT > 0) parts.push('✖️2 ' + fmtTime(save.doubleT));
   if (save.shields > 0) parts.push('🛡️ ×' + save.shields);
+  if (save.lasers > 0) parts.push('🔫 ×' + save.lasers + (laserCooldown > 0 ? ' · ' + Math.ceil(laserCooldown) + 's' : ''));
   const txt = parts.join('   ');
   if (bonusLineEl.textContent !== txt) bonusLineEl.textContent = txt;
 }
@@ -493,14 +504,49 @@ function refreshShop() {
   set('shield', PRICES.shield, save.shields > 0 ? 'EN STOCK · ×' + save.shields : '');
   set('slow', PRICES.slow, save.slowT > 0 ? 'ACTIF · ' + fmtTime(save.slowT) + ' RESTANTES' : '');
   set('double', PRICES.double, save.doubleT > 0 ? 'ACTIF · ' + fmtTime(save.doubleT) + ' RESTANTES' : '');
+  set('laser', PRICES.laser, save.lasers > 0 ? 'EN STOCK · ' + save.lasers + ' TIRS' : '');
 }
 function buyBonus(id) {
   if (save.coins < PRICES[id]) return;
   save.coins -= PRICES[id];
   if (id === 'shield') save.shields += 1;
+  else if (id === 'laser') save.lasers += 10;
   else save[id + 'T'] += DURATIONS[id];
   persist(); refreshShop(); refreshBonusLine();
   blip(740, 1320, 0.16, 0.1, 'triangle');
+}
+
+function fireLaser() {
+  if (state !== 'playing' || save.lasers <= 0 || laserCooldown > 0) return false;
+  save.lasers -= 1;
+  laserCooldown = 10;
+  /* L'astéroïde devant : le plus proche au-dessus de la fusée, dans le couloir des ailes */
+  let target = null;
+  for (const a of asteroids) {
+    if (a.dead || a.y > rocket.y - 30) continue;
+    if (Math.abs(a.x - rocket.x) > a.r + 62) continue;
+    if (!target || a.y > target.y) target = a;
+  }
+  const topY = target ? target.y : -20;
+  beams.push({ x: rocket.x, y1: rocket.y + 26 * rocketScale(), y2: topY, k: rocketScale(), life: 0.22, maxLife: 0.22 });
+  if (target) {
+    target.dead = true;
+    for (let i = 0; i < 34; i++) {
+      const ang = rand() * Math.PI * 2, sp = randRange(30, 320);
+      addParticle({
+        x: target.x, y: target.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 30,
+        life: randRange(0.3, 0.9), maxLife: 0.9, r: randRange(2, 6),
+        color: ['255,214,110', '255,140,50', '125,243,255', '220,235,255'][Math.floor(rand() * 4)],
+        glow: true, gravity: 120
+      });
+    }
+    popups.push({ x: clamp(target.x, 50, W - 50), y: target.y, life: 0.8, text: '💥' });
+    shake = Math.max(shake, 4);
+  }
+  blip(1700, 240, 0.18, 0.11, 'sawtooth');
+  if (navigator.vibrate) navigator.vibrate(25);
+  persist(); refreshBonusLine();
+  return true;
 }
 
 const ROCKET_HOME_Y = H - 168;
@@ -796,7 +842,7 @@ document.getElementById('record-btn').addEventListener('click', () => {
   recordSheet.classList.remove('hidden');
 });
 document.getElementById('shop-btn').addEventListener('click', () => { refreshShop(); shopSheet.classList.remove('hidden'); });
-for (const id of ['shrink', 'shield', 'slow', 'double']) {
+for (const id of ['shrink', 'shield', 'slow', 'double', 'laser']) {
   document.getElementById('buy-' + id).addEventListener('click', () => buyBonus(id));
 }
 refreshCoins(); refreshBonusLine();
@@ -823,10 +869,12 @@ pauseBtn.addEventListener('pointerdown', e => e.stopPropagation());
 
 /* ---------- Contrôles ---------- */
 let dragging = false, lastPointerX = 0, lastPointerY = 0;
+let tapDownAt = 0, tapDownX = 0, tapDownY = 0, lastTapAt = -1000;
 const keys = new Set();
 stage.addEventListener('pointerdown', e => {
   if (state !== 'playing') return;
   dragging = true; lastPointerX = e.clientX; lastPointerY = e.clientY;
+  tapDownAt = performance.now(); tapDownX = e.clientX; tapDownY = e.clientY;
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
@@ -839,7 +887,17 @@ stage.addEventListener('pointermove', e => {
   rocket.targetX = clamp(rocket.targetX + dx, 44, W - 44);
   rocket.targetY = clamp(rocket.targetY + dy, ROCKET_MIN_Y, ROCKET_MAX_Y);
 });
-const endDrag = () => { dragging = false; };
+const endDrag = e => {
+  dragging = false;
+  if (state !== 'playing' || !e || e.type !== 'pointerup') return;
+  const now = performance.now();
+  const brief = now - tapDownAt < 260;
+  const still = Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY) < 16;
+  if (brief && still) {
+    if (now - lastTapAt < 380) { fireLaser(); lastTapAt = -1000; }
+    else lastTapAt = now;
+  }
+};
 stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 stage.addEventListener('contextmenu', e => e.preventDefault());
@@ -849,6 +907,7 @@ window.addEventListener('keydown', e => {
   if (e.key.toLowerCase() === 'p' || e.key === 'Escape') {
     if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame();
   }
+  if (e.key === ' ' && state === 'playing' && !e.repeat) fireLaser();
   if ((e.key === ' ' || e.key === 'Enter') && (state === 'menu' || state === 'gameover')) startGame();
   else if ((e.key === ' ' || e.key === 'Enter') && state === 'paused') resumeGame();
 });
@@ -867,6 +926,7 @@ function update(dt) {
     if (save.slowT > 0) save.slowT = Math.max(0, save.slowT - dt);
     if (save.doubleT > 0) save.doubleT = Math.max(0, save.doubleT - dt);
     if (invulnT > 0) invulnT = Math.max(0, invulnT - dt);
+    if (laserCooldown > 0) laserCooldown = Math.max(0, laserCooldown - dt);
     refreshBonusLine();
   }
   const slowK = save.slowT > 0 ? 0.75 : 1;
@@ -891,6 +951,7 @@ function update(dt) {
     rocket.targetX = clamp(rocket.targetX, 44, W - 44);
     rocket.targetY = clamp(rocket.targetY, ROCKET_MIN_Y, ROCKET_MAX_Y);
   }
+  for (const b of beams) { b.x = rocket.x; b.y1 = rocket.y + 26 * b.k; }
   const prevX = rocket.x;
   rocket.x += (rocket.targetX - rocket.x) * (1 - Math.exp(-16 * dt));
   rocket.y += (rocket.targetY - rocket.y) * (1 - Math.exp(-16 * dt));
@@ -963,6 +1024,8 @@ function update(dt) {
     p.vx *= Math.exp(-1.6 * dt);
   }
   particles = particles.filter(p => p.life > 0);
+  for (const b of beams) b.life -= dt;
+  beams = beams.filter(b => b.life > 0);
   for (const p of popups) { p.life -= dt; p.y -= 56 * dt; }
   popups = popups.filter(p => p.life > 0);
 
@@ -1387,12 +1450,45 @@ function drawRocket() {
 
   ctx.drawImage(rocketSprite, -70, -84, 140, 170);
   ctx.globalAlpha = 1;
+  if (save.lasers > 0 && state === 'playing') {
+    /* Canons laser sur chaque aile : pointe cyan quand le tir est prêt */
+    const ready = laserCooldown <= 0;
+    for (const sx of [-46, 46]) {
+      ctx.fillStyle = '#1b2a4d';
+      ctx.beginPath();
+      ctx.moveTo(sx - 5, 44); ctx.lineTo(sx + 5, 44); ctx.lineTo(sx + 3.4, 18); ctx.lineTo(sx - 3.4, 18);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(170,210,255,.75)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.fillStyle = ready ? '#7df3ff' : '#3d5a80';
+      ctx.beginPath(); ctx.arc(sx, 16, ready ? 3.6 + Math.sin(time * 9) * 0.7 : 3, 0, Math.PI * 2); ctx.fill();
+      if (ready) drawGlow(sx, 16, 15, '46,210,255', 0.8);
+    }
+  }
   if (save.shields > 0 && state === 'playing') {
     ctx.strokeStyle = 'rgba(125,243,255,.55)';
     ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(0, 0, 78 + Math.sin(time * 4) * 3, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.restore();
+}
+
+function drawBeams() {
+  for (const b of beams) {
+    const alpha = clamp(b.life / b.maxLife, 0, 1);
+    for (const sx of [-46, 46]) {
+      const x = b.x + sx * b.k;
+      ctx.strokeStyle = `rgba(46,180,255,${alpha * 0.35})`;
+      ctx.lineWidth = 11 * b.k; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, b.y1); ctx.lineTo(x, b.y2); ctx.stroke();
+      ctx.strokeStyle = `rgba(125,243,255,${alpha * 0.85})`;
+      ctx.lineWidth = 4.6 * b.k;
+      ctx.beginPath(); ctx.moveTo(x, b.y1); ctx.lineTo(x, b.y2); ctx.stroke();
+      ctx.strokeStyle = `rgba(240,255,255,${alpha})`;
+      ctx.lineWidth = 1.8 * b.k;
+      ctx.beginPath(); ctx.moveTo(x, b.y1); ctx.lineTo(x, b.y2); ctx.stroke();
+      drawGlow(x, b.y2, 34, '125,243,255', alpha * 0.9);
+    }
+  }
 }
 
 function drawParticles() {
@@ -1424,6 +1520,7 @@ function draw() {
   }
   drawSky();
   for (const a of asteroids) drawAsteroid(a);
+  drawBeams();
   drawParticles();
   drawRocket();
   drawPopups();
@@ -1453,7 +1550,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v23 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v24 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1495,8 +1592,9 @@ window.RocketDodge = {
   get state() { return state; },
   get score() { return score; },
   get asteroids() { return asteroids; },
-  rocket, startGame, pauseGame, resumeGame, backToMenu, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid, save, buyBonus, die, rocketScale,
-  get lastCoinsGain() { return lastCoinsGain; }
+  rocket, startGame, pauseGame, resumeGame, backToMenu, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid, save, buyBonus, die, rocketScale, fireLaser,
+  get lastCoinsGain() { return lastCoinsGain; },
+  get laserCooldown() { return laserCooldown; }
 };
 
 /* ---------- PWA : mises à jour automatiques ---------- */
@@ -1508,7 +1606,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=23', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=24', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
