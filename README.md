@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v12
+## Prototype v13
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -71,3 +71,6 @@ meilleur score, Boutique en attente de contenu, Quitter affiche un écran
 V12 : relecture visuelle du menu v11 corrigée (consigne du splash en
 pastille lisible au-dessus de la planète, flamme du menu dégagée du
 bouton JOUER, astéroïdes du menu plus atténués, panneaux plus opaques).
+
+V13 : menu épuré à la demande d'Antoine (pastilles Glacé/Terreux/Lave
+et surtitre supprimés), fusée recentrée dans l'espace libéré.

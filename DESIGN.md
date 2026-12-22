@@ -84,3 +84,5 @@ seulement si le feeling est bon.
   écran À bientôt.
 - v12 (22 déc. 2026) : correctifs de relecture visuelle v11 (splash,
   flamme sur JOUER, astéroïdes sur les textes, panneaux translucides).
+- v13 (22 déc. 2026) : Antoine a demandé de supprimer du menu les
+  pastilles Glacé/Terreux/Lave et le surtitre Évite/Survis/Accélère.

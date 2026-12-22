@@ -235,14 +235,8 @@
   </button>
 
   <div id="menu" class="overlay">
-    <div class="kicker">ÉVITE · SURVIS · ACCÉLÈRE</div>
     <h1>ROCKET<br><span class="accent">DODGE</span></h1>
     <p class="tagline">Pilote ta fusée entre les astéroïdes.<br>Chaque esquive te fait aller plus vite.</p>
-    <div class="legend">
-      <span class="chip"><span class="dot ice"></span>GLACÉ</span>
-      <span class="chip"><span class="dot earth"></span>TERREUX</span>
-      <span class="chip"><span class="dot lava"></span>LAVE</span>
-    </div>
     <div class="spacer"></div>
     <div class="menu-buttons">
       <button id="play-btn" class="big-btn">JOUER</button>
@@ -305,7 +299,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v12</div>
+  <div id="version">PROTOTYPE v13</div>
 </div>
 
 <script>
@@ -360,7 +354,7 @@ let deathTimer = 0;
 let isNewRecord = false;
 
 const ROCKET_HOME_Y = H - 168;
-const ROCKET_MENU_Y = 472; // au menu, la fusée trône au centre, loin du bouton
+const ROCKET_MENU_Y = 535; // au menu, la fusée trône au centre, loin du bouton
 const ROCKET_MIN_Y = 340, ROCKET_MAX_Y = H - 108;
 const rocket = { x: W / 2, targetX: W / 2, y: ROCKET_MENU_Y, targetY: ROCKET_MENU_Y, tilt: 0, flame: 0 };
 let asteroids = [];
@@ -1264,7 +1258,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v12 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v13 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1318,7 +1312,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=12', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=13', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
