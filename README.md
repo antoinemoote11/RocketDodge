@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v19
+## Prototype v20
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -100,3 +100,6 @@ bouton Retour inaccessible).
 
 V19 : bouton MENU sur l'écran de crash, sous REJOUER (demandé par
 Antoine, record 129 au passage).
+
+V20 : phrase « Un doigt, un réflexe, on repart » supprimée de l'écran
+de crash à la demande d'Antoine.

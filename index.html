@@ -380,7 +380,6 @@
       <div id="final-coins">+0 🪙</div>
       <button id="retry-btn" class="big-btn">REJOUER</button>
       <button id="gameover-menu-btn" class="ghost-btn">MENU</button>
-      <div class="hint">Un doigt, un réflexe, on repart.</div>
     </div>
   </div>
 
@@ -394,7 +393,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v19</div>
+  <div id="version">PROTOTYPE v20</div>
 </div>
 
 <script>
@@ -1441,7 +1440,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v19 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v20 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1496,7 +1495,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=19', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=20', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
