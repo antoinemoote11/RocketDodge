@@ -68,3 +68,8 @@ seulement si le feeling est bon.
 - v8 (22 déc. 2026) : QA visuelle de la v7 : jet trop rectangulaire,
   cœur trop opaque, étincelles quasi invisibles. Profil en goutte,
   naissance étroite dans la tuyère, étincelles renforcées.
+- v9 (22 déc. 2026) : Antoine a validé le jet v8 (« Oui parfait »)
+  puis demandé une police plus sci-fi ; première série de maquettes jugée
+  pas assez travaillée, deuxième série avec traitement complet, choix A
+  Orbitron chrome premium contre B Audiowide néon et C Chakra Petch HUD.
+  Orbitron hébergée localement (OFL) et mise en cache pour le hors ligne.

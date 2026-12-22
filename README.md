@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v8
+## Prototype v9
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -53,3 +53,8 @@ translucides ondulantes, cœur blanc-cyan, étincelles cyan, icône assortie.
 
 V8 : forme du jet corrigée après QA visuelle (profil en goutte, naissance
 étroite dans la tuyère, cœur moins opaque, étincelles plus visibles).
+
+V9 : police Orbitron chrome premium (choix d'Antoine parmi trois
+maquettes travaillées) : titre métallique argent/cyan, boutons dorés en
+flèche, plaques biseautées. Police hébergée localement (SIL OFL 1.1),
+donc disponible hors ligne.
