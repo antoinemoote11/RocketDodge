@@ -23,8 +23,8 @@
     <circle cx="50" cy="252" r="3.6" opacity=".65"/><circle cx="92" cy="428" r="4" opacity=".75"/>
     <circle cx="440" cy="436" r="5" opacity=".8"/>
   </g>
-  <path d="M256 462c-24-32-31-58-27-86h54c4 28-3 54-27 86z" fill="#ff7a1f"/>
-  <path d="M256 434c-13-20-17-38-14-58h28c3 20-1 38-14 58z" fill="#ffc23e"/>
+  <path d="M256 462c-24-32-31-58-27-86h54c4 28-3 54-27 86z" fill="#1288e8"/>
+  <path d="M256 434c-13-20-17-38-14-58h28c3 20-1 38-14 58z" fill="#54e0ff"/>
   <path d="M210 250c-34 44-70 96-96 150l-2 34c34-20 66-42 88-66z" fill="url(#wing)" stroke="#c4dcf5" stroke-width="5"/>
   <path d="M302 250c34 44 70 96 96 150l2 34c-34-20-66-42-88-66z" fill="url(#wing)" stroke="#c4dcf5" stroke-width="5"/>
   <path d="M392 420c-26-14-50-30-70-48M120 420c26-14 50-30 70-48" stroke="#2ee6ff" stroke-width="7" fill="none" stroke-linecap="round"/>

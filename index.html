@@ -230,7 +230,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v6</div>
+  <div id="version">PROTOTYPE v7</div>
 </div>
 
 <script>
@@ -393,10 +393,10 @@ function exhaust(dt) {
   const n = state === 'playing' ? 2 : 1;
   for (let i = 0; i < n; i++) {
     addParticle({
-      x: rocket.x + randRange(-7, 7), y: rocket.y + 58,
-      vx: randRange(-22, 22) - rocket.tilt * 60, vy: randRange(190, 300),
-      life: randRange(0.28, 0.55), maxLife: 0.55,
-      r: randRange(3, 8), color: rand() < 0.5 ? '255,170,60' : '255,110,40', glow: true
+      x: rocket.x + randRange(-6, 6), y: rocket.y + 62,
+      vx: randRange(-26, 26) - rocket.tilt * 70, vy: randRange(260, 430),
+      life: randRange(0.2, 0.45), maxLife: 0.45,
+      r: randRange(1.8, 5), color: ['125,243,255', '46,200,255', '30,120,255'][Math.floor(rand() * 3)], glow: true
     });
   }
 }
@@ -1064,22 +1064,40 @@ function drawRocket() {
   ctx.translate(rocket.x, rocket.y + bob);
   ctx.rotate(rocket.tilt);
 
-  drawGlow(0, 58, 105, '255,140,50', 0.42);
+  drawGlow(0, 66, 110, '30,160,255', 0.45);
   drawGlow(0, -6, 86, '46,180,255', 0.16);
 
-  /* Flamme animée */
-  const fl = 62 * rocket.flame;
-  const flame = (w, len, color) => {
+  /* Jet plasma cyan (maquette A choisie par Antoine le 22 déc. 2026) :
+     couches translucides aux bords ondulants, cœur blanc-cyan,
+     longueur qui réagit à la vitesse via rocket.flame. */
+  const fl = 74 * rocket.flame;
+  const jet = (cx, w, len, color, phase) => {
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(-w, 62);
-    ctx.quadraticCurveTo(-w * 0.55, 62 + len * 0.55, 0, 62 + len);
-    ctx.quadraticCurveTo(w * 0.55, 62 + len * 0.55, w, 62);
+    const steps = 8;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const half = w * Math.pow(1 - t, 0.62) * (0.72 + 0.28 * Math.cos(t * Math.PI * 0.5));
+      const wob = Math.sin(time * 38 + phase + t * 8) * 2.6 * t;
+      const x = cx - half + wob, y = 62 + len * t;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    for (let i = steps; i >= 0; i--) {
+      const t = i / steps;
+      const half = w * Math.pow(1 - t, 0.62) * (0.72 + 0.28 * Math.cos(t * Math.PI * 0.5));
+      const wob = Math.sin(time * 38 + phase + 2.1 + t * 8) * 2.6 * t;
+      ctx.lineTo(cx + half + wob, 62 + len * t);
+    }
     ctx.closePath(); ctx.fill();
   };
-  flame(15, fl, 'rgba(255,92,26,.88)');
-  flame(10, fl * 0.76, 'rgba(255,166,40,.95)');
-  flame(5.2, fl * 0.5, 'rgba(255,240,190,.98)');
+  jet(0, 17.5, fl * 1.28, 'rgba(18,84,255,.30)', 0);
+  jet(-8.5, 3.4, fl * 0.82, 'rgba(46,210,255,.45)', 1.7);
+  jet(8.5, 3.4, fl * 0.82, 'rgba(46,210,255,.45)', 3.9);
+  jet(0, 12.5, fl * 1.13, 'rgba(0,166,255,.52)', 0.8);
+  jet(0, 8, fl * 0.96, 'rgba(46,230,255,.85)', 1.6);
+  jet(0, 3.9, fl * 0.72, 'rgba(238,255,255,.98)', 2.4);
+  ctx.fillStyle = 'rgba(220,250,255,.95)';
+  ctx.beginPath(); ctx.ellipse(0, 64, 10.5, 3.8, 0, 0, Math.PI * 2); ctx.fill();
 
   ctx.drawImage(rocketSprite, -70, -84, 140, 170);
   ctx.restore();
@@ -1143,7 +1161,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v6 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v7 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1197,7 +1215,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=6', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=7', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

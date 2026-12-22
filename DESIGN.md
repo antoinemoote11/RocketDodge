@@ -61,3 +61,7 @@ seulement si le feeling est bon.
   collision et a choisi la collision partielle : intérieur des ailes
   solide, bouts indulgents. Largeur de collision ~102 px, sous les
   118 px du passage garanti, donc aucun passage impossible.
+- v7 (22 déc. 2026) : Antoine a validé la v6 (« Parfait tout
+  fonctionne ! ») puis choisi la maquette A plasma cyan pour la flamme,
+  contre B réaliste orange et C cartoon. Jet animé en couches
+  translucides, longueur liée à la vitesse, particules cyan.
