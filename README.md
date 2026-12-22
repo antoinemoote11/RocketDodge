@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v21
+## Prototype v22
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -107,3 +107,7 @@ de crash à la demande d'Antoine.
 V21 : prix de la Boutique abaissés à 10 pièces chacun, temporairement,
 pour qu'Antoine teste les bonus. Vrais prix à restaurer après test :
 Rétrécissement 500, Bouclier 750, Ralentissement 600, Pièces doublées 1000.
+
+V22 : explications raccourcies à la demande d'Antoine (« Évite les
+astéroïdes. » suffit, phrase sur les bouts d'ailes supprimée) et titre
+des panneaux plus jamais coupé en haut (centrage safe).
