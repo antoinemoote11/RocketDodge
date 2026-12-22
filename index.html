@@ -62,6 +62,25 @@
     cursor: pointer;
   }
   #sound-btn svg { width: 19px; height: 19px; fill: currentColor; }
+  #pause-btn {
+    position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 14px; z-index: 8;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(170,195,255,.35);
+    background: rgba(10,16,38,.78); color: #cfe0ff;
+    display: none; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  #pause-btn.visible { display: flex; }
+  #pause-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .ghost-btn {
+    appearance: none; cursor: pointer; width: 100%;
+    margin-top: 12px; padding: 14px 20px; border-radius: 999px;
+    font: inherit; font-size: 15px; font-weight: 900; letter-spacing: .12em; color: #d7e4ff;
+    background: rgba(24,36,74,.85); border: 1px solid rgba(170,195,255,.4);
+    transition: transform .1s ease, filter .1s ease;
+  }
+  .ghost-btn:active { transform: scale(.97); filter: brightness(1.2); }
+  #pause { justify-content: center; padding-top: 40px; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.18), rgba(2,3,12,.66) 78%); }
   #sound-btn .off-line { display: none; }
   #sound-btn.muted { color: #7183ad; }
   #sound-btn.muted .waves { display: none; }
@@ -164,6 +183,10 @@
     </svg>
   </button>
 
+  <button id="pause-btn" aria-label="Mettre le jeu en pause">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>
+  </button>
+
   <div id="menu" class="overlay">
     <div class="kicker">ÉVITE · SURVIS · ACCÉLÈRE</div>
     <h1>ROCKET<br><span class="accent">DODGE</span></h1>
@@ -176,7 +199,7 @@
     <div class="spacer"></div>
     <div class="best-line">RECORD&nbsp; <b id="menu-best">0</b></div>
     <button id="play-btn" class="big-btn">JOUER</button>
-    <div class="hint"><span class="arrows">◀ ▶</span><br>Glisse ton pouce pour piloter</div>
+    <div class="hint"><span class="arrows">◀ ▲ ▼ ▶</span><br>Glisse ton pouce dans toutes les directions</div>
   </div>
 
   <div id="gameover" class="overlay hidden">
@@ -191,7 +214,17 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v2</div>
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>PAUSE</h2>
+      <div class="best-line" style="margin:14px 0 22px">SCORE&nbsp; <b id="pause-score">0</b></div>
+      <button id="resume-btn" class="big-btn">REPRENDRE</button>
+      <button id="restart-btn" class="ghost-btn">RECOMMENCER</button>
+      <button id="menu-btn" class="ghost-btn">MENU</button>
+    </div>
+  </div>
+
+  <div id="version">PROTOTYPE v3</div>
 </div>
 
 <script>
@@ -214,6 +247,9 @@ const finalScoreEl = document.getElementById('final-score');
 const finalBestEl = document.getElementById('final-best');
 const newRecordEl = document.getElementById('new-record');
 const soundBtn = document.getElementById('sound-btn');
+const pauseBtn = document.getElementById('pause-btn');
+const pauseEl = document.getElementById('pause');
+const pauseScoreEl = document.getElementById('pause-score');
 
 const params = new URLSearchParams(location.search);
 const captureMode = params.get('capture'); // 'menu' | 'game' — captures QA déterministes
@@ -233,7 +269,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 /* ---------- État ---------- */
 const TYPES = ['ice', 'earth', 'lava'];
-let state = 'menu'; // menu | playing | dying | gameover
+let state = 'menu'; // menu | playing | paused | dying | gameover
 let score = 0;
 let best = Number(localStorage.getItem('rocketDodgeBest') || 0);
 let time = 0;
@@ -243,7 +279,9 @@ let spawnTimer = 0;
 let deathTimer = 0;
 let isNewRecord = false;
 
-const rocket = { x: W / 2, targetX: W / 2, y: H - 168, tilt: 0, flame: 0 };
+const ROCKET_HOME_Y = H - 168;
+const ROCKET_MIN_Y = 340, ROCKET_MAX_Y = H - 108;
+const rocket = { x: W / 2, targetX: W / 2, y: ROCKET_HOME_Y, targetY: ROCKET_HOME_Y, tilt: 0, flame: 0 };
 let asteroids = [];
 let particles = [];
 let popups = [];
@@ -433,16 +471,52 @@ function startGame() {
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   score = 0; isNewRecord = false;
   asteroids = []; particles = []; popups = [];
-  rocket.x = W / 2; rocket.targetX = W / 2; rocket.tilt = 0;
+  rocket.x = W / 2; rocket.targetX = W / 2;
+  rocket.y = ROCKET_HOME_Y; rocket.targetY = ROCKET_HOME_Y; rocket.tilt = 0;
   spawnTimer = 0.55; shake = 0; flash = 0;
   state = 'playing';
   menuEl.classList.add('hidden');
   gameoverEl.classList.add('hidden');
+  pauseEl.classList.add('hidden');
+  pauseBtn.classList.add('visible');
   refreshHud();
   blip(520, 940, 0.16, 0.10, 'triangle');
 }
+function pauseGame() {
+  if (state !== 'playing') return;
+  state = 'paused';
+  dragging = false;
+  pauseScoreEl.textContent = score;
+  pauseEl.classList.remove('hidden');
+  pauseBtn.classList.remove('visible');
+  if (engineGain && audioCtx) engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+  blip(620, 420, 0.12, 0.07, 'triangle');
+}
+function resumeGame() {
+  if (state !== 'paused') return;
+  ensureAudio();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  state = 'playing';
+  pauseEl.classList.add('hidden');
+  pauseBtn.classList.add('visible');
+  blip(520, 940, 0.14, 0.09, 'triangle');
+}
+function backToMenu() {
+  state = 'menu';
+  score = 0;
+  asteroids = []; particles = []; popups = [];
+  rocket.x = W / 2; rocket.targetX = W / 2;
+  rocket.y = ROCKET_HOME_Y; rocket.targetY = ROCKET_HOME_Y; rocket.tilt = 0;
+  spawnTimer = 0.4;
+  pauseEl.classList.add('hidden');
+  gameoverEl.classList.add('hidden');
+  pauseBtn.classList.remove('visible');
+  menuEl.classList.remove('hidden');
+  refreshHud();
+}
 function die() {
   state = 'dying';
+  pauseBtn.classList.remove('visible');
   deathTimer = 0.95;
   shake = 16; flash = 0.55;
   explode();
@@ -463,36 +537,52 @@ function showGameOver() {
 }
 document.getElementById('play-btn').addEventListener('click', startGame);
 document.getElementById('retry-btn').addEventListener('click', startGame);
+document.getElementById('resume-btn').addEventListener('click', resumeGame);
+document.getElementById('restart-btn').addEventListener('click', startGame);
+document.getElementById('menu-btn').addEventListener('click', backToMenu);
+pauseBtn.addEventListener('click', e => { e.stopPropagation(); pauseGame(); });
+pauseBtn.addEventListener('pointerdown', e => e.stopPropagation());
 
 /* ---------- Contrôles ---------- */
-let dragging = false, lastPointerX = 0;
+let dragging = false, lastPointerX = 0, lastPointerY = 0;
 const keys = new Set();
 stage.addEventListener('pointerdown', e => {
   if (state !== 'playing') return;
-  dragging = true; lastPointerX = e.clientX;
+  dragging = true; lastPointerX = e.clientX; lastPointerY = e.clientY;
   stage.setPointerCapture(e.pointerId);
 });
 stage.addEventListener('pointermove', e => {
   if (!dragging || state !== 'playing') return;
   const rect = stage.getBoundingClientRect();
-  const dx = (e.clientX - lastPointerX) * (W / rect.width) * 1.14;
-  lastPointerX = e.clientX;
+  const scale = (W / rect.width) * 1.14;
+  const dx = (e.clientX - lastPointerX) * scale;
+  const dy = (e.clientY - lastPointerY) * scale;
+  lastPointerX = e.clientX; lastPointerY = e.clientY;
   rocket.targetX = clamp(rocket.targetX + dx, 44, W - 44);
+  rocket.targetY = clamp(rocket.targetY + dy, ROCKET_MIN_Y, ROCKET_MAX_Y);
 });
 const endDrag = () => { dragging = false; };
 stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 stage.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('keydown', e => {
-  if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
   keys.add(e.key.toLowerCase());
+  if (e.key.toLowerCase() === 'p' || e.key === 'Escape') {
+    if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame();
+  }
   if ((e.key === ' ' || e.key === 'Enter') && (state === 'menu' || state === 'gameover')) startGame();
+  else if ((e.key === ' ' || e.key === 'Enter') && state === 'paused') resumeGame();
 });
 window.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
-document.addEventListener('visibilitychange', () => { lastTs = performance.now(); });
+document.addEventListener('visibilitychange', () => {
+  lastTs = performance.now();
+  if (document.hidden && state === 'playing') pauseGame();
+});
 
 /* ---------- Mise à jour ---------- */
 function update(dt) {
+  if (state === 'paused') return;
   time += dt;
   const baseScroll = state === 'playing' ? 235 * speedFactor() : state === 'menu' ? 95 : 60;
 
@@ -510,10 +600,14 @@ function update(dt) {
     const keySpeed = 620;
     if (keys.has('arrowleft') || keys.has('a') || keys.has('q')) rocket.targetX -= keySpeed * dt;
     if (keys.has('arrowright') || keys.has('d')) rocket.targetX += keySpeed * dt;
+    if (keys.has('arrowup') || keys.has('w') || keys.has('z')) rocket.targetY -= keySpeed * dt;
+    if (keys.has('arrowdown') || keys.has('s')) rocket.targetY += keySpeed * dt;
     rocket.targetX = clamp(rocket.targetX, 44, W - 44);
+    rocket.targetY = clamp(rocket.targetY, ROCKET_MIN_Y, ROCKET_MAX_Y);
   }
   const prevX = rocket.x;
   rocket.x += (rocket.targetX - rocket.x) * (1 - Math.exp(-16 * dt));
+  rocket.y += (rocket.targetY - rocket.y) * (1 - Math.exp(-16 * dt));
   const vx = dt > 0 ? (rocket.x - prevX) / dt : 0;
   rocket.tilt = lerp(rocket.tilt, clamp(vx / 1500, -0.42, 0.42), 1 - Math.exp(-10 * dt));
   rocket.flame = 0.82 + Math.sin(time * 31) * 0.10 + Math.sin(time * 47 + 1.3) * 0.08
@@ -947,7 +1041,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v2 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v3 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -989,7 +1083,7 @@ window.RocketDodge = {
   get state() { return state; },
   get score() { return score; },
   get asteroids() { return asteroids; },
-  rocket, startGame, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid
+  rocket, startGame, pauseGame, resumeGame, backToMenu, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid
 };
 
 /* ---------- PWA : mises à jour automatiques ---------- */
@@ -1001,7 +1095,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=2', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=3', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

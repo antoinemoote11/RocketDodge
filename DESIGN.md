@@ -44,3 +44,7 @@ seulement si le feeling est bon.
 - v2 (22 déc. 2026) : halos pré-rendus en sprites, vignette pré-rendue,
   suppression des flous, résolution plafonnée à 1,6×, moins de particules,
   compteur FPS affiché pour le diagnostic. Gameplay inchangé.
+- v3 (22 déc. 2026) : verdict d'Antoine sur la v2 « vraiment pas mal
+  j'adore ». Ajouts demandés par lui : bouton pause en pleine partie et
+  déplacement haut/bas en plus de gauche/droite. Zone verticale limitée
+  à la moitié basse (y 340 à 852 sur 960) pour garder la lecture du jeu.

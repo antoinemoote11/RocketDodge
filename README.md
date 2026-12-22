@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v2
+## Prototype v3
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -30,3 +30,8 @@ Un portage Godot avec APK Android reste possible si le feeling est bon.
 V2 : optimisation des performances après le premier test sur téléphone
 (halos pré-rendus, suppression du flou d'arrière-plan, résolution plafonnée,
 compteur FPS affiché en bas à gauche).
+
+V3 (demandes d'Antoine après son retest, « vraiment pas mal, j'adore ») :
+bouton pause en pleine partie (reprendre / recommencer / menu, pause
+automatique si on quitte l'appli) et fusée pilotable aussi en haut/bas,
+dans la moitié basse de l'écran.
