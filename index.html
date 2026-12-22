@@ -411,7 +411,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v26</div>
+  <div id="version">PROTOTYPE v27</div>
 </div>
 
 <script>
@@ -703,6 +703,7 @@ function ensureAudio() {
     engineGain = audioCtx.createGain(); engineGain.gain.value = 0;
     src.connect(filter).connect(engineGain).connect(audioCtx.destination);
     src.start();
+    startMusic();
   } catch (e) { audioCtx = null; }
 }
 function blip(freqA, freqB, dur, vol, type) {
@@ -732,6 +733,76 @@ function explosionSound() {
   src.connect(filter).connect(g).connect(audioCtx.destination);
   src.start();
   blip(220, 38, 0.55, 0.28, 'triangle');
+}
+
+/* ---------- Musique : mélange synthwave + ambient, synthétisée en direct ----------
+   Boucle Am – F – C – G : basse pulsée et arpège doux (maquette A),
+   nappes planantes et notes éparses (maquette B). Aucun fichier audio. */
+let musicGain = null, musicTimer = null, musicStep = 0, musicNextTime = 0;
+const MUSIC_CHORDS = [
+  { root: 45, notes: [57, 60, 64] },  // Am
+  { root: 41, notes: [53, 57, 60] },  // F
+  { root: 48, notes: [55, 60, 64] },  // C
+  { root: 43, notes: [55, 59, 62] }   // G
+];
+function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function musicNote(midi, time, dur, vol, type, attack, pan) {
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type; osc.frequency.value = midiHz(midi);
+  g.gain.setValueAtTime(0.0001, time);
+  g.gain.exponentialRampToValueAtTime(vol, time + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  let out = g;
+  if (audioCtx.createStereoPanner) {
+    const p = audioCtx.createStereoPanner(); p.pan.value = pan || 0;
+    g.connect(p); out = p;
+  }
+  osc.connect(g); out.connect(musicGain);
+  osc.start(time); osc.stop(time + dur + 0.05);
+}
+function scheduleMusicStep(step, time, stepDur) {
+  const bar = Math.floor(step / 16) % 4, pos = step % 16;
+  const chord = MUSIC_CHORDS[bar];
+  if (pos % 2 === 0) { // basse pulsée, ronde
+    musicNote(chord.root, time, stepDur * 1.9, 0.16, 'triangle', 0.008, 0);
+    musicNote(chord.root, time, stepDur * 1.9, 0.035, 'sawtooth', 0.008, 0);
+  }
+  // arpège doux
+  const arp = chord.notes[pos % 3] + 12 * Math.floor(pos / 6);
+  musicNote(arp, time, stepDur * 1.3, 0.05, 'sine', 0.005, -0.4 + 0.8 * (pos % 4) / 3);
+  if (pos === 0) { // nappes planantes sur toute la mesure
+    const barDur = stepDur * 16;
+    for (const m of chord.notes.concat([chord.root + 12])) {
+      musicNote(m, time, barDur * 1.2, 0.045, 'sine', barDur * 0.35, (Math.random() - 0.5));
+      musicNote(m + 12, time, barDur * 1.2, 0.010, 'sine', barDur * 0.35, 0);
+    }
+  }
+  if (pos === 5 || pos === 11) { // notes éparses
+    const m = chord.notes[pos === 5 ? 2 : 1] + 12;
+    musicNote(m, time, stepDur * 7, 0.04, 'sine', 0.02, pos === 5 ? -0.3 : 0.3);
+  }
+}
+function musicTick() {
+  if (!audioCtx || !musicGain) return;
+  const playing = state === 'playing';
+  const tempoK = playing ? 1 + Math.min(0.35, (speedFactor() - 1) * 0.25) : 0.92;
+  const stepDur = 0.125 / tempoK;
+  const targetVol = muted ? 0 : playing ? 0.9 : state === 'paused' ? 0.25 : 0.55;
+  musicGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, 0.4);
+  if (musicNextTime < audioCtx.currentTime) musicNextTime = audioCtx.currentTime + 0.06;
+  while (musicNextTime < audioCtx.currentTime + 0.35) {
+    if (!muted) scheduleMusicStep(musicStep, musicNextTime, stepDur);
+    musicStep = (musicStep + 1) % 64;
+    musicNextTime += stepDur;
+  }
+}
+function startMusic() {
+  if (!audioCtx || musicTimer) return;
+  musicGain = audioCtx.createGain(); musicGain.gain.value = 0;
+  musicGain.connect(audioCtx.destination);
+  musicNextTime = audioCtx.currentTime + 0.1;
+  musicTimer = setInterval(musicTick, 120);
+  musicTick();
 }
 soundToggle.addEventListener('click', () => {
   muted = !muted;
@@ -1549,7 +1620,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v26 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v27 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1605,7 +1676,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=26', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=27', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
