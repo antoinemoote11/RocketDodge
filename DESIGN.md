@@ -34,3 +34,13 @@ seulement si le feeling est bon.
   vitesse de départ, lisibilité des trois types d'astéroïdes
 - Ses idées d'ajouts éventuels (bonus, types spéciaux, niveaux…)
 - Décision de portage Godot / APK
+
+## Historique
+
+- v1 (22 déc. 2026) : première version en ligne, jugée à ~3 FPS par Antoine
+  sur son téléphone. Cause probable : halos en gradients recréés à chaque
+  image, flou d'arrière-plan par-dessus le canvas animé, résolution trop
+  haute, et vérification visuelle de l'agent tournant dans son navigateur.
+- v2 (22 déc. 2026) : halos pré-rendus en sprites, vignette pré-rendue,
+  suppression des flous, résolution plafonnée à 1,6×, moins de particules,
+  compteur FPS affiché pour le diagnostic. Gameplay inchangé.

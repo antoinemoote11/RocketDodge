@@ -57,9 +57,9 @@
     position: absolute; top: calc(64px + env(safe-area-inset-top)); right: 14px; z-index: 8;
     width: 38px; height: 38px; border-radius: 50%;
     border: 1px solid rgba(170,195,255,.35);
-    background: rgba(10,16,38,.55); color: #cfe0ff;
+    background: rgba(10,16,38,.78); color: #cfe0ff;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; backdrop-filter: blur(6px);
+    cursor: pointer;
   }
   #sound-btn svg { width: 19px; height: 19px; fill: currentColor; }
   #sound-btn .off-line { display: none; }
@@ -99,8 +99,8 @@
   .chip {
     display: flex; align-items: center; gap: 7px;
     padding: 7px 12px; border-radius: 999px;
-    background: rgba(10,16,38,.58); border: 1px solid rgba(170,195,255,.28);
-    font-size: 12px; font-weight: 800; letter-spacing: .06em; backdrop-filter: blur(6px);
+    background: rgba(10,16,38,.78); border: 1px solid rgba(170,195,255,.28);
+    font-size: 12px; font-weight: 800; letter-spacing: .06em;
   }
   .dot { width: 11px; height: 11px; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
   .dot.ice { background: radial-gradient(circle at 32% 30%, #ffffff, #9fdcff 55%, #3d8fd1); }
@@ -124,9 +124,8 @@
   #gameover { justify-content: center; padding-top: 40px; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.18), rgba(2,3,12,.66) 78%); }
   .panel {
     width: min(330px, 100%); padding: 30px 26px 28px; border-radius: 26px;
-    background: rgba(9,14,34,.78); border: 1px solid rgba(170,195,255,.32);
+    background: rgba(9,14,34,.92); border: 1px solid rgba(170,195,255,.32);
     box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
-    backdrop-filter: blur(14px);
   }
   .panel h2 { margin: 0; font-size: 30px; font-weight: 950; letter-spacing: .04em; }
   #new-record {
@@ -192,7 +191,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v1</div>
+  <div id="version">PROTOTYPE v2</div>
 </div>
 
 <script>
@@ -256,7 +255,7 @@ function spawnInterval() { return Math.max(0.38, 0.98 - score * 0.0075); }
 
 function initSky() {
   stars = [];
-  for (let i = 0; i < 190; i++) {
+  for (let i = 0; i < 135; i++) {
     const layer = rand();
     stars.push({
       x: rand() * W, y: rand() * H,
@@ -337,9 +336,9 @@ function collides(a) {
 }
 
 /* ---------- Particules ---------- */
-function addParticle(p) { if (particles.length < 420) particles.push(p); }
+function addParticle(p) { if (particles.length < 260) particles.push(p); }
 function exhaust(dt) {
-  const n = state === 'playing' ? 3 : 2;
+  const n = state === 'playing' ? 2 : 1;
   for (let i = 0; i < n; i++) {
     addParticle({
       x: rocket.x + randRange(-7, 7), y: rocket.y + 58,
@@ -593,21 +592,53 @@ function update(dt) {
 }
 
 /* ---------- Dessin ---------- */
+/* Halos pre-rendus une seule fois : aucun gradient recree par frame,
+   c'etait la principale cause de chute de FPS sur telephone. */
+const glowSprites = {};
+function glowSprite(color) {
+  if (!glowSprites[color]) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    rg.addColorStop(0, `rgba(${color},1)`);
+    rg.addColorStop(0.4, `rgba(${color},.45)`);
+    rg.addColorStop(1, `rgba(${color},0)`);
+    g.fillStyle = rg;
+    g.fillRect(0, 0, 128, 128);
+    glowSprites[color] = c;
+  }
+  return glowSprites[color];
+}
+function drawGlow(x, y, radius, color, alpha) {
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(glowSprite(color), x - radius, y - radius, radius * 2, radius * 2);
+  ctx.globalAlpha = 1;
+}
+let skyGradient = null;
+let vignetteCanvas = null;
+function makeVignette() {
+  vignetteCanvas = document.createElement('canvas');
+  vignetteCanvas.width = W; vignetteCanvas.height = H;
+  const g = vignetteCanvas.getContext('2d');
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.78);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(0,0,10,.42)');
+  g.fillStyle = v;
+  g.fillRect(0, 0, W, H);
+}
+makeVignette();
 function drawSky() {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#02030c');
-  g.addColorStop(0.55, '#050818');
-  g.addColorStop(1, '#0a1030');
-  ctx.fillStyle = g;
+  if (!skyGradient) {
+    skyGradient = ctx.createLinearGradient(0, 0, 0, H);
+    skyGradient.addColorStop(0, '#02030c');
+    skyGradient.addColorStop(0.55, '#050818');
+    skyGradient.addColorStop(1, '#0a1030');
+  }
+  ctx.fillStyle = skyGradient;
   ctx.fillRect(0, 0, W, H);
 
-  for (const n of nebulas) {
-    const rg = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
-    rg.addColorStop(0, `rgba(${n.color},${n.a})`);
-    rg.addColorStop(1, `rgba(${n.color},0)`);
-    ctx.fillStyle = rg;
-    ctx.fillRect(n.x - n.r, n.y - n.r, n.r * 2, n.r * 2);
-  }
+  for (const n of nebulas) drawGlow(n.x, n.y, n.r, n.color, n.a);
 
   for (const s of stars) {
     const tw = 0.62 + 0.38 * Math.sin(time * 2.4 + s.tw);
@@ -661,11 +692,7 @@ function drawAsteroid(a) {
 
   /* Halo */
   if (a.type !== 'earth') {
-    const halo = ctx.createRadialGradient(0, 0, a.r * 0.5, 0, 0, a.r * 1.55);
-    halo.addColorStop(0, a.type === 'ice' ? 'rgba(110,205,255,.20)' : 'rgba(255,105,25,.24)');
-    halo.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = halo;
-    ctx.fillRect(-a.r * 1.6, -a.r * 1.6, a.r * 3.2, a.r * 3.2);
+    drawGlow(0, 0, a.r * 1.55, a.type === 'ice' ? '110,205,255' : '255,105,25', 0.32);
   }
 
   ctx.rotate(a.rot);
@@ -769,11 +796,7 @@ function drawRocket() {
   ctx.rotate(rocket.tilt);
 
   /* Halo moteur */
-  const halo = ctx.createRadialGradient(0, 52, 4, 0, 52, 105);
-  halo.addColorStop(0, 'rgba(255,160,60,.34)');
-  halo.addColorStop(1, 'rgba(255,120,30,0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(-110, -55, 220, 220);
+  drawGlow(0, 52, 105, '255,140,50', 0.42);
 
   /* Flamme */
   const fl = 62 * rocket.flame;
@@ -870,11 +893,7 @@ function drawParticles() {
   for (const p of particles) {
     const alpha = clamp(p.life / p.maxLife, 0, 1);
     if (p.glow) {
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.6);
-      g.addColorStop(0, `rgba(${p.color},${alpha * 0.85})`);
-      g.addColorStop(1, `rgba(${p.color},0)`);
-      ctx.fillStyle = g;
-      ctx.fillRect(p.x - p.r * 2.6, p.y - p.r * 2.6, p.r * 5.2, p.r * 5.2);
+      drawGlow(p.x, p.y, p.r * 2.6, p.color, alpha * 0.85);
     } else {
       ctx.fillStyle = `rgba(${p.color},${alpha * 0.8})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
@@ -888,11 +907,8 @@ function drawPopups() {
   for (const p of popups) {
     const alpha = clamp(p.life / 0.75, 0, 1);
     ctx.fillStyle = `rgba(140,230,255,${alpha})`;
-    ctx.shadowColor = 'rgba(60,180,255,.8)';
-    ctx.shadowBlur = 14;
     ctx.fillText('+1', p.x, p.y);
   }
-  ctx.shadowBlur = 0;
 }
 
 function draw() {
@@ -909,18 +925,13 @@ function draw() {
     ctx.fillStyle = `rgba(255,190,120,${flash})`;
     ctx.fillRect(-30, -30, W + 60, H + 60);
   }
-  /* Vignette */
-  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H * 0.78);
-  v.addColorStop(0, 'rgba(0,0,0,0)');
-  v.addColorStop(1, 'rgba(0,0,10,.42)');
-  ctx.fillStyle = v;
-  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(vignetteCanvas, 0, 0, W, H);
 }
 
 /* ---------- Boucle ---------- */
 function resize() {
   const rect = stage.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
   canvas.width = Math.round(rect.width * dpr);
   canvas.height = Math.round(rect.height * dpr);
 }
@@ -928,9 +939,17 @@ window.addEventListener('resize', resize);
 resize();
 
 let lastTs = performance.now();
+let fpsFrames = 0, fpsTime = 0;
+const versionEl = document.getElementById('version');
 function frame(ts) {
-  const dt = clamp((ts - lastTs) / 1000, 0, 0.05);
+  const rawDt = (ts - lastTs) / 1000;
+  const dt = clamp(rawDt, 0, 0.05);
   lastTs = ts;
+  fpsFrames++; fpsTime += rawDt;
+  if (fpsTime >= 0.5) {
+    versionEl.textContent = 'PROTOTYPE v2 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    fpsFrames = 0; fpsTime = 0;
+  }
   update(dt);
   draw();
   requestAnimationFrame(frame);
@@ -982,7 +1001,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=1', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=2', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
