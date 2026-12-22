@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v22
+## Prototype v23
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -111,3 +111,7 @@ Rétrécissement 500, Bouclier 750, Ralentissement 600, Pièces doublées 1000.
 V22 : explications raccourcies à la demande d'Antoine (« Évite les
 astéroïdes. » suffit, phrase sur les bouts d'ailes supprimée) et titre
 des panneaux plus jamais coupé en haut (centrage safe).
+
+V23 : bouton son flottant supprimé à la demande d'Antoine ; onglet
+PARAMÈTRES ajouté à côté de COMMENT JOUER au-dessus du titre, avec
+l'option Son (activé/coupé, choix sauvegardé).
