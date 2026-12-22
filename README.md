@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v7
+## Prototype v8
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -50,3 +50,6 @@ intérieure des ailes est solide, les bouts restent indulgents.
 
 V7 : jet plasma cyan (maquette A choisie par Antoine) : couches
 translucides ondulantes, cœur blanc-cyan, étincelles cyan, icône assortie.
+
+V8 : forme du jet corrigée après QA visuelle (profil en goutte, naissance
+étroite dans la tuyère, cœur moins opaque, étincelles plus visibles).

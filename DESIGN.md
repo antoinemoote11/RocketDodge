@@ -65,3 +65,6 @@ seulement si le feeling est bon.
   fonctionne ! ») puis choisi la maquette A plasma cyan pour la flamme,
   contre B réaliste orange et C cartoon. Jet animé en couches
   translucides, longueur liée à la vitesse, particules cyan.
+- v8 (22 déc. 2026) : QA visuelle de la v7 : jet trop rectangulaire,
+  cœur trop opaque, étincelles quasi invisibles. Profil en goutte,
+  naissance étroite dans la tuyère, étincelles renforcées.
