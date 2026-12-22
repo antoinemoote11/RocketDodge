@@ -55,7 +55,9 @@
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
     pointer-events: none; z-index: 5;
     text-shadow: 0 2px 14px rgba(0,0,0,.75);
+    transition: opacity .3s ease;
   }
+  body.in-menu #hud { opacity: 0; }
   .hud-label { font-size: 9px; font-weight: 700; letter-spacing: .3em; color: #8fb6e8; }
   .hud-value { font-size: 21px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
   #hud-best { text-align: left; }
@@ -129,7 +131,7 @@
     background: linear-gradient(180deg, #eaffff 5%, #7df3ff 38%, #12b5e5 55%, #c8f7ff 70%, #2ee6ff 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .tagline { margin: 18px 6px 0; font-size: 13px; font-weight: 600; line-height: 1.7; letter-spacing: .06em; color: #d7e4ff; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .tagline { margin: 18px 6px 0; font-size: 12px; font-weight: 600; line-height: 1.9; letter-spacing: .14em; text-transform: uppercase; color: #d7e4ff; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
   .legend { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
   .chip {
     display: flex; align-items: center; gap: 7px;
@@ -155,8 +157,8 @@
     transition: transform .1s ease, filter .1s ease;
   }
   .big-btn:active { transform: scale(.96); filter: brightness(1.08); }
-  .hint { margin-top: 18px; font-size: 11px; font-weight: 600; line-height: 1.8; letter-spacing: .08em; color: rgba(205,222,255,.85); text-shadow: 0 2px 10px rgba(0,0,0,.85); }
-  .hint .arrows { color: #8fd8ff; letter-spacing: .3em; }
+  .hint { margin-top: 18px; font-size: 10px; font-weight: 600; line-height: 2; letter-spacing: .16em; text-transform: uppercase; color: rgba(205,222,255,.85); text-shadow: 0 2px 10px rgba(0,0,0,.85); }
+  .hint .arrows { color: #8fd8ff; font-size: 16px; letter-spacing: .55em; text-indent: .55em; text-shadow: 0 0 12px rgba(80,190,255,.7); }
 
   #gameover { justify-content: center; padding-top: 40px; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.18), rgba(2,3,12,.66) 78%); }
   .panel {
@@ -179,7 +181,7 @@
   .panel .big-btn { min-width: 220px; }
 </style>
 </head>
-<body>
+<body class="in-menu">
 <div id="stage">
   <canvas id="game"></canvas>
 
@@ -244,7 +246,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v9</div>
+  <div id="version">PROTOTYPE v10</div>
 </div>
 
 <script>
@@ -300,8 +302,9 @@ let deathTimer = 0;
 let isNewRecord = false;
 
 const ROCKET_HOME_Y = H - 168;
+const ROCKET_MENU_Y = 585; // au menu, la fusée trône au centre, loin du bouton
 const ROCKET_MIN_Y = 340, ROCKET_MAX_Y = H - 108;
-const rocket = { x: W / 2, targetX: W / 2, y: ROCKET_HOME_Y, targetY: ROCKET_HOME_Y, tilt: 0, flame: 0 };
+const rocket = { x: W / 2, targetX: W / 2, y: ROCKET_MENU_Y, targetY: ROCKET_MENU_Y, tilt: 0, flame: 0 };
 let asteroids = [];
 let particles = [];
 let popups = [];
@@ -503,6 +506,7 @@ function startGame() {
   rocket.y = ROCKET_HOME_Y; rocket.targetY = ROCKET_HOME_Y; rocket.tilt = 0;
   spawnTimer = 0.55; shake = 0; flash = 0;
   state = 'playing';
+  document.body.classList.remove('in-menu');
   menuEl.classList.add('hidden');
   gameoverEl.classList.add('hidden');
   pauseEl.classList.add('hidden');
@@ -534,7 +538,8 @@ function backToMenu() {
   score = 0;
   asteroids = []; particles = []; popups = [];
   rocket.x = W / 2; rocket.targetX = W / 2;
-  rocket.y = ROCKET_HOME_Y; rocket.targetY = ROCKET_HOME_Y; rocket.tilt = 0;
+  rocket.y = ROCKET_MENU_Y; rocket.targetY = ROCKET_MENU_Y; rocket.tilt = 0;
+  document.body.classList.add('in-menu');
   spawnTimer = 0.4;
   pauseEl.classList.add('hidden');
   gameoverEl.classList.add('hidden');
@@ -810,6 +815,7 @@ function asteroidPath(a, scale) {
 function drawAsteroid(a) {
   const pal = PALETTES[a.type];
   ctx.save();
+  if (state === 'menu') ctx.globalAlpha = 0.5;
   ctx.translate(a.x, a.y);
 
   /* Halo */
@@ -1176,7 +1182,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v9 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v10 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1230,7 +1236,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=9', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=10', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

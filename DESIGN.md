@@ -73,3 +73,7 @@ seulement si le feeling est bon.
   pas assez travaillée, deuxième série avec traitement complet, choix A
   Orbitron chrome premium contre B Audiowide néon et C Chakra Petch HUD.
   Orbitron hébergée localement (OFL) et mise en cache pour le hors ligne.
+- v10 (22 déc. 2026) : QA visuelle du menu v9 : la fusée masquait le
+  record au-dessus de JOUER et les flèches d'aide, HUD en doublon au
+  menu. Fusée recentrée en héros du menu, HUD masqué au menu, capitales
+  espacées, astéroïdes du menu atténués.

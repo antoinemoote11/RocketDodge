@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v9
+## Prototype v10
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -58,3 +58,7 @@ V9 : police Orbitron chrome premium (choix d'Antoine parmi trois
 maquettes travaillées) : titre métallique argent/cyan, boutons dorés en
 flèche, plaques biseautées. Police hébergée localement (SIL OFL 1.1),
 donc disponible hors ligne.
+
+V10 : composition du menu corrigée après QA visuelle : fusée au centre
+(elle masquait le record et les flèches d'aide), HUD masqué au menu,
+textes en capitales espacées, astéroïdes du menu en arrière-plan discret.
