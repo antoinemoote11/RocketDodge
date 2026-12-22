@@ -224,7 +224,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v3</div>
+  <div id="version">PROTOTYPE v4</div>
 </div>
 
 <script>
@@ -882,6 +882,167 @@ function drawAsteroid(a) {
   ctx.restore();
 }
 
+/* Fusée style B « sci-fi élégante » (choix d'Antoine le 22 déc. 2026),
+   pré-rendue une seule fois en sprite haute résolution : tous les détails
+   et dégradés sont calculés au chargement, zéro coût par image. */
+let rocketSprite = null;
+function makeRocketSprite() {
+  const c = document.createElement('canvas');
+  c.width = 280; c.height = 340;
+  const g = c.getContext('2d');
+  g.scale(2, 2);
+  g.translate(70, 84); // origine = centre fusée, zone x[-70,70] y[-84,86]
+
+  const wing = side => {
+    const grad = g.createLinearGradient(side * 14, -10, side * 62, 58);
+    grad.addColorStop(0, '#2b4a73');
+    grad.addColorStop(0.55, '#12233f');
+    grad.addColorStop(1, '#060d1d');
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(side * 15, -16);
+    g.quadraticCurveTo(side * 38, 12, side * 60, 50);
+    g.lineTo(side * 60, 62);
+    g.quadraticCurveTo(side * 40, 52, side * 24, 40);
+    g.quadraticCurveTo(side * 16, 28, side * 15, 8);
+    g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(196,220,245,.85)';
+    g.lineWidth = 1.8; g.stroke();
+    /* Liseré cyan lumineux sur le bord de fuite */
+    g.strokeStyle = '#2ee6ff';
+    g.lineWidth = 2.2;
+    g.shadowColor = 'rgba(46,230,255,.9)'; g.shadowBlur = 7;
+    g.beginPath();
+    g.moveTo(side * 59, 52);
+    g.quadraticCurveTo(side * 41, 43, side * 27, 34);
+    g.stroke();
+    g.shadowBlur = 0;
+    /* Ligne de panneau */
+    g.strokeStyle = 'rgba(140,180,225,.35)';
+    g.lineWidth = 1.1;
+    g.beginPath();
+    g.moveTo(side * 22, 2);
+    g.quadraticCurveTo(side * 38, 24, side * 50, 48);
+    g.stroke();
+  };
+  wing(-1); wing(1);
+
+  /* Corps élancé */
+  const bodyPath = () => {
+    g.beginPath();
+    g.moveTo(0, -76);
+    g.quadraticCurveTo(19, -52, 24, -14);
+    g.quadraticCurveTo(27, 16, 20, 42);
+    g.quadraticCurveTo(15, 54, 8, 57);
+    g.lineTo(-8, 57);
+    g.quadraticCurveTo(-15, 54, -20, 42);
+    g.quadraticCurveTo(-27, 16, -24, -14);
+    g.quadraticCurveTo(-19, -52, 0, -76);
+    g.closePath();
+  };
+  const body = g.createLinearGradient(-27, 0, 27, 0);
+  body.addColorStop(0, '#0a1830');
+  body.addColorStop(0.24, '#5f7fa6');
+  body.addColorStop(0.42, '#e8f2fc');
+  body.addColorStop(0.62, '#93aec9');
+  body.addColorStop(0.85, '#22395c');
+  body.addColorStop(1, '#060f22');
+  bodyPath();
+  g.fillStyle = body; g.fill();
+  g.strokeStyle = 'rgba(210,230,250,.9)';
+  g.lineWidth = 1.6; g.stroke();
+
+  g.save();
+  bodyPath(); g.clip();
+
+  /* Flancs bleu nuit */
+  const flank = side => {
+    const fg = g.createLinearGradient(side * 8, 0, side * 27, 0);
+    fg.addColorStop(0, 'rgba(8,22,44,0)');
+    fg.addColorStop(1, 'rgba(5,14,32,.88)');
+    g.fillStyle = fg;
+    g.fillRect(side > 0 ? 6 : -28, -78, 22, 138);
+  };
+  flank(-1); flank(1);
+
+  /* Reflet central */
+  g.fillStyle = 'rgba(255,255,255,.34)';
+  g.beginPath(); g.ellipse(-8, -22, 4.2, 42, 0.05, 0, Math.PI * 2); g.fill();
+
+  /* Lignes lumineuses cyan le long du corps */
+  for (const side of [-1, 1]) {
+    g.strokeStyle = '#2ee6ff';
+    g.lineWidth = 2;
+    g.shadowColor = 'rgba(46,230,255,.95)'; g.shadowBlur = 8;
+    g.beginPath();
+    g.moveTo(side * 17, -34);
+    g.quadraticCurveTo(side * 22, 2, side * 16, 34);
+    g.stroke();
+    g.shadowBlur = 0;
+  }
+
+  /* Lignes de panneaux */
+  g.strokeStyle = 'rgba(30,55,90,.45)';
+  g.lineWidth = 1;
+  for (const y of [8, 30]) {
+    g.beginPath(); g.moveTo(-24, y); g.quadraticCurveTo(0, y + 5, 24, y); g.stroke();
+  }
+  g.restore();
+
+  /* Cockpit goutte cyan */
+  const cockpit = g.createRadialGradient(-5, -46, 3, 0, -30, 34);
+  cockpit.addColorStop(0, '#d9fbff');
+  cockpit.addColorStop(0.35, '#3fd2f2');
+  cockpit.addColorStop(0.75, '#0e7fb8');
+  cockpit.addColorStop(1, '#063a66');
+  g.beginPath(); g.ellipse(0, -30, 13.5, 31, 0, 0, Math.PI * 2);
+  g.fillStyle = cockpit; g.fill();
+  g.strokeStyle = '#0a1c33'; g.lineWidth = 3.4; g.stroke();
+  g.strokeStyle = 'rgba(220,238,252,.95)'; g.lineWidth = 1.5;
+  g.beginPath(); g.ellipse(0, -30, 15.2, 32.8, 0, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.75)';
+  g.beginPath(); g.ellipse(-5, -44, 3.4, 11, 0.18, 0, Math.PI * 2); g.fill();
+
+  /* Quille centrale */
+  const keel = g.createLinearGradient(-8, 0, 8, 0);
+  keel.addColorStop(0, '#0a1830'); keel.addColorStop(0.5, '#7e9cc0'); keel.addColorStop(1, '#081426');
+  g.fillStyle = keel;
+  g.beginPath();
+  g.moveTo(-6.5, 14);
+  g.quadraticCurveTo(-7, 40, -4, 58);
+  g.lineTo(4, 58);
+  g.quadraticCurveTo(7, 40, 6.5, 14);
+  g.quadraticCurveTo(0, 8, -6.5, 14);
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(200,225,250,.7)'; g.lineWidth = 1.1; g.stroke();
+  g.strokeStyle = '#2ee6ff'; g.lineWidth = 1.8;
+  g.shadowColor = 'rgba(46,230,255,.9)'; g.shadowBlur = 6;
+  g.beginPath(); g.moveTo(0, 20); g.lineTo(0, 52); g.stroke();
+  g.shadowBlur = 0;
+
+  /* Petits feux cyan */
+  for (const side of [-1, 1]) {
+    g.fillStyle = '#7df3ff';
+    g.shadowColor = 'rgba(46,230,255,1)'; g.shadowBlur = 9;
+    g.beginPath(); g.arc(side * 14.5, 38, 2.6, 0, Math.PI * 2); g.fill();
+    g.shadowBlur = 0;
+  }
+
+  /* Tuyère */
+  const nozzle = g.createLinearGradient(-13, 0, 13, 0);
+  nozzle.addColorStop(0, '#22395c'); nozzle.addColorStop(0.45, '#c7d9ec'); nozzle.addColorStop(1, '#101f38');
+  g.fillStyle = nozzle;
+  g.beginPath();
+  g.moveTo(-10, 55); g.lineTo(10, 55); g.lineTo(13, 66); g.lineTo(-13, 66);
+  g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(210,230,250,.8)'; g.lineWidth = 1.2; g.stroke();
+  g.fillStyle = '#050b18';
+  g.fillRect(-13, 63, 26, 3.4);
+
+  rocketSprite = c;
+}
+makeRocketSprite();
+
 function drawRocket() {
   if (state === 'dying' || state === 'gameover') return;
   const bob = state === 'menu' ? Math.sin(time * 1.7) * 7 : Math.sin(time * 2.6) * 2.2;
@@ -889,97 +1050,24 @@ function drawRocket() {
   ctx.translate(rocket.x, rocket.y + bob);
   ctx.rotate(rocket.tilt);
 
-  /* Halo moteur */
-  drawGlow(0, 52, 105, '255,140,50', 0.42);
+  drawGlow(0, 58, 105, '255,140,50', 0.42);
+  drawGlow(0, -6, 86, '46,180,255', 0.16);
 
-  /* Flamme */
+  /* Flamme animée */
   const fl = 62 * rocket.flame;
   const flame = (w, len, color) => {
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(-w, 46);
-    ctx.quadraticCurveTo(-w * 0.55, 46 + len * 0.55, 0, 46 + len);
-    ctx.quadraticCurveTo(w * 0.55, 46 + len * 0.55, w, 46);
+    ctx.moveTo(-w, 62);
+    ctx.quadraticCurveTo(-w * 0.55, 62 + len * 0.55, 0, 62 + len);
+    ctx.quadraticCurveTo(w * 0.55, 62 + len * 0.55, w, 62);
     ctx.closePath(); ctx.fill();
   };
-  flame(17, fl, 'rgba(255,92,26,.88)');
-  flame(11.5, fl * 0.76, 'rgba(255,166,40,.95)');
-  flame(6, fl * 0.5, 'rgba(255,236,170,.98)');
+  flame(15, fl, 'rgba(255,92,26,.88)');
+  flame(10, fl * 0.76, 'rgba(255,166,40,.95)');
+  flame(5.2, fl * 0.5, 'rgba(255,240,190,.98)');
 
-  /* Ailerons */
-  const fin = side => {
-    const g = ctx.createLinearGradient(side * 16, 0, side * 46, 0);
-    g.addColorStop(0, '#ff7a45'); g.addColorStop(1, '#d63c22');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(side * 17, 6);
-    ctx.quadraticCurveTo(side * 44, 26, side * 47, 52);
-    ctx.quadraticCurveTo(side * 34, 50, side * 20, 44);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(120,25,10,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-  };
-  fin(-1); fin(1);
-
-  /* Corps */
-  const body = ctx.createLinearGradient(-27, 0, 27, 0);
-  body.addColorStop(0, '#9fb4d8');
-  body.addColorStop(0.28, '#ffffff');
-  body.addColorStop(0.62, '#e8f0ff');
-  body.addColorStop(1, '#7e94bd');
-  ctx.fillStyle = body;
-  ctx.beginPath();
-  ctx.moveTo(0, -64);
-  ctx.quadraticCurveTo(25, -34, 26, 8);
-  ctx.quadraticCurveTo(26, 38, 18, 50);
-  ctx.lineTo(-18, 50);
-  ctx.quadraticCurveTo(-26, 38, -26, 8);
-  ctx.quadraticCurveTo(-25, -34, 0, -64);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(70,95,145,.65)'; ctx.lineWidth = 1.8; ctx.stroke();
-
-  /* Nez rouge */
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(0, -64);
-  ctx.quadraticCurveTo(25, -34, 26, 8);
-  ctx.quadraticCurveTo(26, 38, 18, 50);
-  ctx.lineTo(-18, 50);
-  ctx.quadraticCurveTo(-26, 38, -26, 8);
-  ctx.quadraticCurveTo(-25, -34, 0, -64);
-  ctx.closePath(); ctx.clip();
-  const nose = ctx.createLinearGradient(-24, 0, 24, 0);
-  nose.addColorStop(0, '#c93420'); nose.addColorStop(0.4, '#ff6a45'); nose.addColorStop(1, '#b92c1a');
-  ctx.fillStyle = nose;
-  ctx.fillRect(-28, -66, 56, 34);
-  ctx.fillStyle = 'rgba(255,190,70,.95)';
-  ctx.fillRect(-28, -34, 56, 5);
-  /* Bandeau bas */
-  ctx.fillStyle = '#24406e';
-  ctx.fillRect(-28, 34, 56, 18);
-  ctx.fillStyle = '#ffc23e';
-  ctx.fillRect(-28, 34, 56, 4);
-  /* Reflet */
-  ctx.fillStyle = 'rgba(255,255,255,.5)';
-  ctx.beginPath(); ctx.ellipse(-11, -6, 5.5, 34, 0.06, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-
-  /* Hublot */
-  const win = ctx.createRadialGradient(-4, -16, 2, 0, -11, 15);
-  win.addColorStop(0, '#d8fbff'); win.addColorStop(0.45, '#39b8dd'); win.addColorStop(1, '#0d4d78');
-  ctx.fillStyle = win;
-  ctx.beginPath(); ctx.arc(0, -11, 13.5, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#ffc23e'; ctx.lineWidth = 3.4; ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.85)';
-  ctx.beginPath(); ctx.ellipse(-4.5, -16.5, 4, 2.4, -0.6, 0, Math.PI * 2); ctx.fill();
-
-  /* Tuyère */
-  ctx.fillStyle = '#3a4a68';
-  ctx.beginPath();
-  ctx.moveTo(-13, 48); ctx.lineTo(13, 48); ctx.lineTo(17, 58); ctx.lineTo(-17, 58);
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#141e33';
-  ctx.fillRect(-17, 55, 34, 4);
-
+  ctx.drawImage(rocketSprite, -70, -84, 140, 170);
   ctx.restore();
 }
 
@@ -1041,7 +1129,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v3 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v4 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1095,7 +1183,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=3', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=4', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

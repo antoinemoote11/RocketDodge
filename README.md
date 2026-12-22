@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v3
+## Prototype v4
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -35,3 +35,8 @@ V3 (demandes d'Antoine après son retest, « vraiment pas mal, j'adore ») :
 bouton pause en pleine partie (reprendre / recommencer / menu, pause
 automatique si on quitte l'appli) et fusée pilotable aussi en haut/bas,
 dans la moitié basse de l'écran.
+
+V4 : nouvelle fusée « sci-fi élégante » choisie par Antoine parmi trois
+maquettes (coque bleu nuit et argent, cockpit cyan en goutte, grandes ailes
+balayées, lignes lumineuses), pré-rendue en sprite pour garder les FPS.
+Icône assortie.

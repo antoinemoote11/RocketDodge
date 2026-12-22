@@ -48,3 +48,8 @@ seulement si le feeling est bon.
   j'adore ». Ajouts demandés par lui : bouton pause en pleine partie et
   déplacement haut/bas en plus de gauche/droite. Zone verticale limitée
   à la moitié basse (y 340 à 852 sur 960) pour garder la lecture du jeu.
+- v4 (22 déc. 2026) : Antoine a choisi la maquette B « sci-fi élégante »
+  (« La B est stylé ») contre la recommandation A. Fusée redessinée dans
+  ce style, pré-rendue en sprite haute résolution au chargement pour ne
+  pas retomber dans le problème de FPS de la v1. Gameplay et collisions
+  inchangés.
