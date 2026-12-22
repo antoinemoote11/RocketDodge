@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v16
+## Prototype v17
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -89,3 +89,7 @@ Prix fixés par Antoine : Rétrécissement 500 (vaisseau -30 %, 5 min de
 jeu), Bouclier 750 (encaisse un choc, stockable), Ralentissement 600
 (-25 % de chute, 60 s), Pièces doublées 1000 (5 min). Chronos en temps
 de jeu uniquement, tout est sauvegardé localement.
+
+V17 : correctif visuel Boutique (boutons prix coupés à droite sur les
+articles à longue description, panneau élargi, fond des panneaux plus
+opaque).
