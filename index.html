@@ -411,7 +411,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v25</div>
+  <div id="version">PROTOTYPE v26</div>
 </div>
 
 <script>
@@ -541,7 +541,6 @@ function fireLaser() {
         glow: true, gravity: 120
       });
     }
-    popups.push({ x: clamp(target.x, 50, W - 50), y: target.y, life: 0.8, text: '💥' });
     shake = Math.max(shake, 4);
   }
   blip(1700, 240, 0.18, 0.11, 'sawtooth');
@@ -1008,7 +1007,6 @@ function update(dt) {
       if (save.shields > 0) {
         save.shields -= 1; invulnT = 1.6; a.dead = true;
         shake = 8; flash = 0.3;
-        popups.push({ x: rocket.x, y: rocket.y - 90, life: 0.9, text: '🛡️' });
         blip(300, 900, 0.22, 0.12, 'triangle');
         if (navigator.vibrate) navigator.vibrate(50);
         persist(); refreshBonusLine();
@@ -1551,7 +1549,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v25 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v26 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1607,7 +1605,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=25', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=26', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

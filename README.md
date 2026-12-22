@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v25
+## Prototype v26
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -125,3 +125,6 @@ entre chaque tir, stock et recharge affichés en jeu.
 V25 : correctifs QA visuelle v24 (icône ✖️2 alignée avec les autres
 articles, titre PIÈCES DOUBLÉES sur une ligne, pastille pièces plus
 lisible).
+
+V26 : emoji explosion 💥 supprimé à la destruction laser (jugé « si
+peu pro » par Antoine) ; l'explosion en particules suffit.
