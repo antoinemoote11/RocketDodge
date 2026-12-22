@@ -161,17 +161,17 @@
     color: #bfe9ff; text-shadow: 0 2px 10px rgba(0,0,0,.85); pointer-events: none; z-index: 3;
   }
   body.in-menu #bonus-line { opacity: 0; }
-  .shop-balance { font-size: 20px; font-weight: 900; color: #ffd76a; letter-spacing: .1em; margin: 2px 0 8px; }
+  .shop-balance { font-size: 19px; font-weight: 900; color: #ffd76a; letter-spacing: .1em; margin: 0 0 4px; }
   .shop-item {
     display: flex; align-items: center; gap: 12px; text-align: left;
-    padding: 12px 14px; margin-top: 10px; border-radius: 14px;
+    padding: 10px 12px; margin-top: 8px; border-radius: 14px;
     background: rgba(14,26,58,.72); border: 1px solid rgba(120,180,255,.28);
   }
   .shop-item .ico { font-size: 26px; flex: 0 0 34px; text-align: center; }
   .shop-item .txt { flex: 1; min-width: 0; }
-  #shop-sheet .panel { width: min(384px, 100%); padding: 28px 18px 26px; }
+  #shop-sheet .panel { width: min(384px, 100%); padding: 20px 16px 18px; }
   .shop-item .name { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #eaf4ff; }
-  .shop-item .desc { font-size: 10.5px; line-height: 1.55; letter-spacing: .04em; color: #a9c4ea; margin-top: 3px; text-transform: none; }
+  .shop-item .desc { font-size: 10px; line-height: 1.45; letter-spacing: .04em; color: #a9c4ea; margin-top: 3px; text-transform: none; }
   .shop-item .status { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #7df3ff; margin-top: 4px; }
   .buy-btn {
     flex: 0 0 84px; padding: 11px 6px; cursor: pointer; font-family: inherit;
@@ -183,7 +183,12 @@
   .buy-btn:active:not(:disabled) { transform: scale(.95); }
   #final-coins { font-size: 17px; font-weight: 900; color: #ffd76a; letter-spacing: .12em; margin: 8px 0 2px; }
   .menu-buttons .ghost-btn { width: 250px; margin-top: 10px; padding: 13px 20px; }
-  .sheet { justify-content: center; padding-top: 40px; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.18), rgba(2,3,12,.66) 78%); }
+  .sheet {
+    justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+    background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.78), rgba(2,3,12,.97) 78%);
+  }
+  .sheet .panel { margin-top: auto; margin-bottom: auto; flex-shrink: 0; }
   .sheet .panel p { font-size: 12px; font-weight: 600; line-height: 1.9; letter-spacing: .12em; text-transform: uppercase; color: #c9dcff; }
   #record-value { font-size: 76px; font-weight: 900; line-height: 1.1; color: #ffd76a; text-shadow: 0 0 34px rgba(255,180,60,.45); }
   .kicker {
@@ -388,7 +393,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v17</div>
+  <div id="version">PROTOTYPE v18</div>
 </div>
 
 <script>
@@ -1434,7 +1439,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v17 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v18 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1489,7 +1494,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=17', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=18', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

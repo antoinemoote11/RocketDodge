@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v17
+## Prototype v18
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -93,3 +93,7 @@ de jeu uniquement, tout est sauvegardé localement.
 V17 : correctif visuel Boutique (boutons prix coupés à droite sur les
 articles à longue description, panneau élargi, fond des panneaux plus
 opaque).
+
+V18 : panneaux défilables et Boutique compactée (sur le téléphone
+d'Antoine, le panneau dépassait l'écran du navigateur, titre coupé et
+bouton Retour inaccessible).
