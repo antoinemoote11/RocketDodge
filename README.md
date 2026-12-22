@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v13
+## Prototype v14
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -74,3 +74,7 @@ bouton JOUER, astéroïdes du menu plus atténués, panneaux plus opaques).
 
 V13 : menu épuré à la demande d'Antoine (pastilles Glacé/Terreux/Lave
 et surtitre supprimés), fusée recentrée dans l'espace libéré.
+
+V14 : menu encore épuré à la demande d'Antoine (accroche « Pilote ta
+fusée… » et aide « Glisse ton pouce » avec flèches supprimées) : titre,
+fusée et quatre boutons, rien d'autre.

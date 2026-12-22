@@ -86,3 +86,5 @@ seulement si le feeling est bon.
   flamme sur JOUER, astéroïdes sur les textes, panneaux translucides).
 - v13 (22 déc. 2026) : Antoine a demandé de supprimer du menu les
   pastilles Glacé/Terreux/Lave et le surtitre Évite/Survis/Accélère.
+- v14 (22 déc. 2026) : Antoine a aussi fait supprimer l'accroche et
+  l'aide au pouce du menu ; il ne reste que titre, fusée et boutons.
