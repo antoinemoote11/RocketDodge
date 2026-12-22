@@ -77,3 +77,8 @@ seulement si le feeling est bon.
   record au-dessus de JOUER et les flèches d'aide, HUD en doublon au
   menu. Fusée recentrée en héros du menu, HUD masqué au menu, capitales
   espacées, astéroïdes du menu atténués.
+- v11 (22 déc. 2026) : Antoine a fourni l'image de lancement du jeu
+  et demandé un menu Jouer / Record / Boutique / Quitter après l'image.
+  Splash skippable au toucher, Record = meilleur score, Boutique =
+  « bientôt disponible » en attendant ses idées de contenu, Quitter =
+  écran À bientôt.

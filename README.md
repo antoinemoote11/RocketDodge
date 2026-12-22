@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v10
+## Prototype v11
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -62,3 +62,8 @@ donc disponible hors ligne.
 V10 : composition du menu corrigée après QA visuelle : fusée au centre
 (elle masquait le record et les flèches d'aide), HUD masqué au menu,
 textes en capitales espacées, astéroïdes du menu en arrière-plan discret.
+
+V11 : image de lancement fournie par Antoine (plein écran, toucher ou
+2,2 s), puis menu Jouer / Record / Boutique / Quitter. Record affiche le
+meilleur score, Boutique en attente de contenu, Quitter affiche un écran
+« À bientôt » (une appli web ne peut pas se fermer seule).
