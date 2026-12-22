@@ -153,7 +153,7 @@
   .rules .ico { flex: 0 0 26px; text-align: center; font-size: 17px; line-height: 1.35; }
   .rules p { margin: 0; text-align: left; }
   #menu-coins {
-    margin-bottom: 14px; padding: 7px 16px; font-size: 13px; font-weight: 800;
+    margin-bottom: 14px; padding: 7px 16px; font-size: 15px; font-weight: 800;
     letter-spacing: .14em; color: #ffd76a; background: rgba(40,28,4,.55);
     border: 1px solid rgba(255,200,80,.4); border-radius: 999px;
   }
@@ -169,10 +169,11 @@
     padding: 10px 12px; margin-top: 8px; border-radius: 14px;
     background: rgba(14,26,58,.72); border: 1px solid rgba(120,180,255,.28);
   }
-  .shop-item .ico { font-size: 26px; flex: 0 0 34px; text-align: center; }
+  .shop-item .ico { font-size: 26px; flex: 0 0 34px; text-align: center; overflow: hidden; }
+  .shop-item .ico-wide { font-size: 19px; letter-spacing: -2px; }
   .shop-item .txt { flex: 1; min-width: 0; }
   #shop-sheet .panel { width: min(384px, 100%); padding: 20px 16px 18px; }
-  .shop-item .name { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #eaf4ff; }
+  .shop-item .name { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; color: #eaf4ff; white-space: nowrap; }
   .shop-item .desc { font-size: 10px; line-height: 1.45; letter-spacing: .04em; color: #a9c4ea; margin-top: 3px; text-transform: none; }
   .shop-item .status { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #7df3ff; margin-top: 4px; }
   .buy-btn {
@@ -330,7 +331,7 @@
         <button class="buy-btn" id="buy-slow">10 🪙</button>
       </div>
       <div class="shop-item">
-        <span class="ico">✖️2</span>
+        <span class="ico ico-wide">✖️2</span>
         <div class="txt"><div class="name">PIÈCES DOUBLÉES</div>
         <div class="desc">Tes gains de pièces sont doublés pendant 5 min de jeu.</div>
         <div class="status" id="status-double"></div></div>
@@ -410,7 +411,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v24</div>
+  <div id="version">PROTOTYPE v25</div>
 </div>
 
 <script>
@@ -1550,7 +1551,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v24 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v25 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1606,7 +1607,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=24', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=25', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
