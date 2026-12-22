@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v5
+## Prototype v6
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -44,3 +44,6 @@ Icône assortie.
 V5 : voile sombre en haut de l'écran pour garder le HUD lisible quand un
 astéroïde passe derrière (repéré en QA visuelle), compteur de version
 plus contrasté.
+
+V6 : collision partielle des ailes (choix d'Antoine) : la partie
+intérieure des ailes est solide, les bouts restent indulgents.

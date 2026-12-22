@@ -230,7 +230,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v5</div>
+  <div id="version">PROTOTYPE v6</div>
 </div>
 
 <script>
@@ -368,10 +368,18 @@ function spawnAsteroid() {
 
 function collides(a) {
   const rr = a.r * 0.80;
+  /* Fuselage + partie intérieure des ailes (choix d'Antoine le 22 déc. 2026) :
+     un astéroïde qui traverse franchement une aile tue, le bout de l'aile
+     reste indulgent pour garder les frôlements gratifiants. Largeur de
+     collision ~102 px, sous les 118 px du passage garanti. */
   const circles = [
     { x: rocket.x, y: rocket.y - 40, r: 15 },
     { x: rocket.x, y: rocket.y + 2, r: 26 },
-    { x: rocket.x, y: rocket.y + 38, r: 20 }
+    { x: rocket.x, y: rocket.y + 38, r: 20 },
+    { x: rocket.x - 28, y: rocket.y + 20, r: 13 },
+    { x: rocket.x + 28, y: rocket.y + 20, r: 13 },
+    { x: rocket.x - 40, y: rocket.y + 38, r: 11 },
+    { x: rocket.x + 40, y: rocket.y + 38, r: 11 }
   ];
   return circles.some(c => {
     const dx = a.x - c.x, dy = a.y - c.y, d = rr + c.r;
@@ -1135,7 +1143,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v5 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v6 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1189,7 +1197,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=5', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=6', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

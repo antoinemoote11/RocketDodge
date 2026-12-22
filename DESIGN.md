@@ -57,3 +57,7 @@ seulement si le feeling est bon.
   cockpit centré, flamme alignée sur la tuyère) ; seul défaut relevé, un
   astéroïde entrant réduisait le contraste du HUD. Voile sombre ajouté en
   haut de l'écran, version plus lisible.
+- v6 (22 déc. 2026) : Antoine a repéré que les ailes n'avaient pas de
+  collision et a choisi la collision partielle : intérieur des ailes
+  solide, bouts indulgents. Largeur de collision ~102 px, sous les
+  118 px du passage garanti, donc aucun passage impossible.
