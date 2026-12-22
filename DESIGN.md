@@ -82,3 +82,5 @@ seulement si le feeling est bon.
   Splash skippable au toucher, Record = meilleur score, Boutique =
   « bientôt disponible » en attendant ses idées de contenu, Quitter =
   écran À bientôt.
+- v12 (22 déc. 2026) : correctifs de relecture visuelle v11 (splash,
+  flamme sur JOUER, astéroïdes sur les textes, panneaux translucides).
