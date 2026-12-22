@@ -315,28 +315,28 @@
         <div class="txt"><div class="name">RÉTRÉCISSEMENT</div>
         <div class="desc">Vaisseau 30 % plus petit pendant 5 min de jeu. Plus facile de passer entre les astéroïdes.</div>
         <div class="status" id="status-shrink"></div></div>
-        <button class="buy-btn" id="buy-shrink">500 🪙</button>
+        <button class="buy-btn" id="buy-shrink">10 🪙</button>
       </div>
       <div class="shop-item">
         <span class="ico">🛡️</span>
         <div class="txt"><div class="name">BOUCLIER</div>
         <div class="desc">Encaisse un choc à ta place, une seule fois. Stockable.</div>
         <div class="status" id="status-shield"></div></div>
-        <button class="buy-btn" id="buy-shield">750 🪙</button>
+        <button class="buy-btn" id="buy-shield">10 🪙</button>
       </div>
       <div class="shop-item">
         <span class="ico">🐌</span>
         <div class="txt"><div class="name">RALENTISSEMENT</div>
         <div class="desc">Les astéroïdes tombent 25 % moins vite pendant 60 s de jeu.</div>
         <div class="status" id="status-slow"></div></div>
-        <button class="buy-btn" id="buy-slow">600 🪙</button>
+        <button class="buy-btn" id="buy-slow">10 🪙</button>
       </div>
       <div class="shop-item">
         <span class="ico">✖️2</span>
         <div class="txt"><div class="name">PIÈCES DOUBLÉES</div>
         <div class="desc">Tes gains de pièces sont doublés pendant 5 min de jeu.</div>
         <div class="status" id="status-double"></div></div>
-        <button class="buy-btn" id="buy-double">1000 🪙</button>
+        <button class="buy-btn" id="buy-double">10 🪙</button>
       </div>
       <button id="shop-back" class="ghost-btn">RETOUR</button>
     </div>
@@ -393,7 +393,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v20</div>
+  <div id="version">PROTOTYPE v21</div>
 </div>
 
 <script>
@@ -448,7 +448,7 @@ let deathTimer = 0;
 let isNewRecord = false;
 
 /* ---------- Pièces et bonus (Boutique, prix fixés par Antoine) ---------- */
-const PRICES = { shrink: 500, shield: 750, slow: 600, double: 1000 };
+const PRICES = { shrink: 10, shield: 10, slow: 10, double: 10 }; // PRIX DE TEST (Antoine, 22 déc.) — vrais prix à restaurer : 500/750/600/1000
 const DURATIONS = { shrink: 300, slow: 60, double: 300 }; // secondes de jeu
 let save = { coins: 0, shields: 0, shrinkT: 0, slowT: 0, doubleT: 0 };
 try { Object.assign(save, JSON.parse(localStorage.getItem('rocketDodgeSave') || '{}')); } catch (e) {}
@@ -1440,7 +1440,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v20 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v21 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1495,7 +1495,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=20', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=21', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
