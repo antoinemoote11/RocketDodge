@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v14
+## Prototype v15
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -78,3 +78,7 @@ et surtitre supprimés), fusée recentrée dans l'espace libéré.
 V14 : menu encore épuré à la demande d'Antoine (accroche « Pilote ta
 fusée… » et aide « Glisse ton pouce » avec flèches supprimées) : titre,
 fusée et quatre boutons, rien d'autre.
+
+V15 : onglet « Comment jouer » au-dessus du titre du menu, ouvrant un
+panneau d'explications (pilotage au pouce, astéroïdes, score et
+accélération, choc fatal, pause).

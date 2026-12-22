@@ -88,3 +88,5 @@ seulement si le feeling est bon.
   pastilles Glacé/Terreux/Lave et le surtitre Évite/Survis/Accélère.
 - v14 (22 déc. 2026) : Antoine a aussi fait supprimer l'accroche et
   l'aide au pouce du menu ; il ne reste que titre, fusée et boutons.
+- v15 (22 déc. 2026) : Antoine a demandé un onglet « Comment jouer »
+  au-dessus du titre du menu, avec les explications du jeu.
