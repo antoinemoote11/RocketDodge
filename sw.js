@@ -1,4 +1,4 @@
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'rocket-dodge-' + VERSION;
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 

@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v18
+## Prototype v19
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -97,3 +97,6 @@ opaque).
 V18 : panneaux défilables et Boutique compactée (sur le téléphone
 d'Antoine, le panneau dépassait l'écran du navigateur, titre coupé et
 bouton Retour inaccessible).
+
+V19 : bouton MENU sur l'écran de crash, sous REJOUER (demandé par
+Antoine, record 129 au passage).
