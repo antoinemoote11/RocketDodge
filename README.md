@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v4
+## Prototype v5
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -40,3 +40,7 @@ V4 : nouvelle fusée « sci-fi élégante » choisie par Antoine parmi trois
 maquettes (coque bleu nuit et argent, cockpit cyan en goutte, grandes ailes
 balayées, lignes lumineuses), pré-rendue en sprite pour garder les FPS.
 Icône assortie.
+
+V5 : voile sombre en haut de l'écran pour garder le HUD lisible quand un
+astéroïde passe derrière (repéré en QA visuelle), compteur de version
+plus contrasté.

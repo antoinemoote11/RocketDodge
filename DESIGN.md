@@ -53,3 +53,7 @@ seulement si le feeling est bon.
   ce style, pré-rendue en sprite haute résolution au chargement pour ne
   pas retomber dans le problème de FPS de la v1. Gameplay et collisions
   inchangés.
+- v5 (22 déc. 2026) : QA visuelle de la v4 propre (ailes symétriques,
+  cockpit centré, flamme alignée sur la tuyère) ; seul défaut relevé, un
+  astéroïde entrant réduisait le contraste du HUD. Voile sombre ajouté en
+  haut de l'écran, version plus lisible.
