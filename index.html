@@ -150,6 +150,37 @@
   .rules div { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; }
   .rules .ico { flex: 0 0 26px; text-align: center; font-size: 17px; line-height: 1.35; }
   .rules p { margin: 0; text-align: left; }
+  #menu-coins {
+    margin-bottom: 14px; padding: 7px 16px; font-size: 13px; font-weight: 800;
+    letter-spacing: .14em; color: #ffd76a; background: rgba(40,28,4,.55);
+    border: 1px solid rgba(255,200,80,.4); border-radius: 999px;
+  }
+  #bonus-line {
+    position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 0; right: 0;
+    text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .16em;
+    color: #bfe9ff; text-shadow: 0 2px 10px rgba(0,0,0,.85); pointer-events: none; z-index: 3;
+  }
+  body.in-menu #bonus-line { opacity: 0; }
+  .shop-balance { font-size: 20px; font-weight: 900; color: #ffd76a; letter-spacing: .1em; margin: 2px 0 8px; }
+  .shop-item {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 12px 14px; margin-top: 10px; border-radius: 14px;
+    background: rgba(14,26,58,.72); border: 1px solid rgba(120,180,255,.28);
+  }
+  .shop-item .ico { font-size: 26px; flex: 0 0 34px; text-align: center; }
+  .shop-item .txt { flex: 1; }
+  .shop-item .name { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #eaf4ff; }
+  .shop-item .desc { font-size: 10.5px; line-height: 1.55; letter-spacing: .04em; color: #a9c4ea; margin-top: 3px; text-transform: none; }
+  .shop-item .status { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #7df3ff; margin-top: 4px; }
+  .buy-btn {
+    flex: 0 0 auto; padding: 11px 14px; cursor: pointer; font-family: inherit;
+    font-size: 12px; font-weight: 900; letter-spacing: .06em; color: #3a2403;
+    background: linear-gradient(180deg, #ffe9a3, #ffb52e); border: none;
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  }
+  .buy-btn:disabled { opacity: .38; cursor: default; }
+  .buy-btn:active:not(:disabled) { transform: scale(.95); }
+  #final-coins { font-size: 17px; font-weight: 900; color: #ffd76a; letter-spacing: .12em; margin: 8px 0 2px; }
   .menu-buttons .ghost-btn { width: 250px; margin-top: 10px; padding: 13px 20px; }
   .sheet { justify-content: center; padding-top: 40px; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,20,.18), rgba(2,3,12,.66) 78%); }
   .sheet .panel p { font-size: 12px; font-weight: 600; line-height: 1.9; letter-spacing: .12em; text-transform: uppercase; color: #c9dcff; }
@@ -246,7 +277,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>
   </button>
 
+  <div id="bonus-line"></div>
   <div id="menu" class="overlay">
+    <div id="menu-coins">🪙 0</div>
     <button id="howto-btn">COMMENT JOUER</button>
     <h1>ROCKET<br><span class="accent">DODGE</span></h1>
     <div class="spacer"></div>
@@ -270,7 +303,35 @@
   <div id="shop-sheet" class="overlay sheet hidden">
     <div class="panel">
       <h2>BOUTIQUE</h2>
-      <p>Bientôt disponible.<br>Skins de fusée et bonus<br>arrivent dans une prochaine version.</p>
+      <div class="shop-balance">🪙 <span id="shop-coins">0</span></div>
+      <div class="shop-item">
+        <span class="ico">🤏</span>
+        <div class="txt"><div class="name">RÉTRÉCISSEMENT</div>
+        <div class="desc">Vaisseau 30 % plus petit pendant 5 min de jeu. Plus facile de passer entre les astéroïdes.</div>
+        <div class="status" id="status-shrink"></div></div>
+        <button class="buy-btn" id="buy-shrink">500 🪙</button>
+      </div>
+      <div class="shop-item">
+        <span class="ico">🛡️</span>
+        <div class="txt"><div class="name">BOUCLIER</div>
+        <div class="desc">Encaisse un choc à ta place, une seule fois. Stockable.</div>
+        <div class="status" id="status-shield"></div></div>
+        <button class="buy-btn" id="buy-shield">750 🪙</button>
+      </div>
+      <div class="shop-item">
+        <span class="ico">🐌</span>
+        <div class="txt"><div class="name">RALENTISSEMENT</div>
+        <div class="desc">Les astéroïdes tombent 25 % moins vite pendant 60 s de jeu.</div>
+        <div class="status" id="status-slow"></div></div>
+        <button class="buy-btn" id="buy-slow">600 🪙</button>
+      </div>
+      <div class="shop-item">
+        <span class="ico">✖️2</span>
+        <div class="txt"><div class="name">PIÈCES DOUBLÉES</div>
+        <div class="desc">Tes gains de pièces sont doublés pendant 5 min de jeu.</div>
+        <div class="status" id="status-double"></div></div>
+        <button class="buy-btn" id="buy-double">1000 🪙</button>
+      </div>
       <button id="shop-back" class="ghost-btn">RETOUR</button>
     </div>
   </div>
@@ -291,6 +352,7 @@
         <div><span class="ico">☄️</span><p>Évite les astéroïdes glacés, terreux et de lave qui descendent du haut de l'écran.</p></div>
         <div><span class="ico">⭐</span><p>Chaque astéroïde esquivé rapporte 1 point… et te fait aller plus vite.</p></div>
         <div><span class="ico">💥</span><p>Un seul choc et c'est fini. Les bouts des ailes sont indulgents, profites-en pour frôler.</p></div>
+        <div><span class="ico">🪙</span><p>Chaque partie rapporte des pièces : ton score, plus un bonus selon ta vitesse. Dépense-les dans la Boutique.</p></div>
         <div><span class="ico">❚❚</span><p>Le bouton en haut à gauche met la partie en pause.</p></div>
       </div>
       <button id="howto-back" class="ghost-btn">RETOUR</button>
@@ -309,6 +371,7 @@
       <div id="final-score">0</div>
       <div class="final-label">ASTÉROÏDES ÉVITÉS</div>
       <div class="best-line">RECORD&nbsp; <b id="final-best">0</b></div>
+      <div id="final-coins">+0 🪙</div>
       <button id="retry-btn" class="big-btn">REJOUER</button>
       <div class="hint">Un doigt, un réflexe, on repart.</div>
     </div>
@@ -324,7 +387,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v15</div>
+  <div id="version">PROTOTYPE v16</div>
 </div>
 
 <script>
@@ -377,6 +440,54 @@ let flash = 0;
 let spawnTimer = 0;
 let deathTimer = 0;
 let isNewRecord = false;
+
+/* ---------- Pièces et bonus (Boutique, prix fixés par Antoine) ---------- */
+const PRICES = { shrink: 500, shield: 750, slow: 600, double: 1000 };
+const DURATIONS = { shrink: 300, slow: 60, double: 300 }; // secondes de jeu
+let save = { coins: 0, shields: 0, shrinkT: 0, slowT: 0, doubleT: 0 };
+try { Object.assign(save, JSON.parse(localStorage.getItem('rocketDodgeSave') || '{}')); } catch (e) {}
+let invulnT = 0;
+let lastCoinsGain = 0;
+function persist() { try { localStorage.setItem('rocketDodgeSave', JSON.stringify(save)); } catch (e) {} }
+function rocketScale() { return save.shrinkT > 0 ? 0.7 : 1; }
+function fmtTime(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+const menuCoinsEl = document.getElementById('menu-coins');
+const bonusLineEl = document.getElementById('bonus-line');
+function refreshCoins() {
+  menuCoinsEl.textContent = '🪙 ' + save.coins;
+  document.getElementById('shop-coins').textContent = save.coins;
+}
+function refreshBonusLine() {
+  const parts = [];
+  if (save.shrinkT > 0) parts.push('🤏 ' + fmtTime(save.shrinkT));
+  if (save.slowT > 0) parts.push('🐌 ' + fmtTime(save.slowT));
+  if (save.doubleT > 0) parts.push('✖️2 ' + fmtTime(save.doubleT));
+  if (save.shields > 0) parts.push('🛡️ ×' + save.shields);
+  const txt = parts.join('   ');
+  if (bonusLineEl.textContent !== txt) bonusLineEl.textContent = txt;
+}
+function refreshShop() {
+  refreshCoins();
+  const set = (id, price, status) => {
+    document.getElementById('buy-' + id).disabled = save.coins < price;
+    document.getElementById('status-' + id).textContent = status;
+  };
+  set('shrink', PRICES.shrink, save.shrinkT > 0 ? 'ACTIF · ' + fmtTime(save.shrinkT) + ' RESTANTES' : '');
+  set('shield', PRICES.shield, save.shields > 0 ? 'EN STOCK · ×' + save.shields : '');
+  set('slow', PRICES.slow, save.slowT > 0 ? 'ACTIF · ' + fmtTime(save.slowT) + ' RESTANTES' : '');
+  set('double', PRICES.double, save.doubleT > 0 ? 'ACTIF · ' + fmtTime(save.doubleT) + ' RESTANTES' : '');
+}
+function buyBonus(id) {
+  if (save.coins < PRICES[id]) return;
+  save.coins -= PRICES[id];
+  if (id === 'shield') save.shields += 1;
+  else save[id + 'T'] += DURATIONS[id];
+  persist(); refreshShop(); refreshBonusLine();
+  blip(740, 1320, 0.16, 0.1, 'triangle');
+}
 
 const ROCKET_HOME_Y = H - 168;
 const ROCKET_MENU_Y = 500; // au menu, la fusée trône au centre, loin du bouton
@@ -466,14 +577,15 @@ function collides(a) {
      un astéroïde qui traverse franchement une aile tue, le bout de l'aile
      reste indulgent pour garder les frôlements gratifiants. Largeur de
      collision ~102 px, sous les 118 px du passage garanti. */
+  const k = rocketScale();
   const circles = [
-    { x: rocket.x, y: rocket.y - 40, r: 15 },
-    { x: rocket.x, y: rocket.y + 2, r: 26 },
-    { x: rocket.x, y: rocket.y + 38, r: 20 },
-    { x: rocket.x - 28, y: rocket.y + 20, r: 13 },
-    { x: rocket.x + 28, y: rocket.y + 20, r: 13 },
-    { x: rocket.x - 40, y: rocket.y + 38, r: 11 },
-    { x: rocket.x + 40, y: rocket.y + 38, r: 11 }
+    { x: rocket.x, y: rocket.y - 40 * k, r: 15 * k },
+    { x: rocket.x, y: rocket.y + 2 * k, r: 26 * k },
+    { x: rocket.x, y: rocket.y + 38 * k, r: 20 * k },
+    { x: rocket.x - 28 * k, y: rocket.y + 20 * k, r: 13 * k },
+    { x: rocket.x + 28 * k, y: rocket.y + 20 * k, r: 13 * k },
+    { x: rocket.x - 40 * k, y: rocket.y + 38 * k, r: 11 * k },
+    { x: rocket.x + 40 * k, y: rocket.y + 38 * k, r: 11 * k }
   ];
   return circles.some(c => {
     const dx = a.x - c.x, dy = a.y - c.y, d = rr + c.r;
@@ -487,7 +599,7 @@ function exhaust(dt) {
   const n = state === 'playing' ? 3 : 1;
   for (let i = 0; i < n; i++) {
     addParticle({
-      x: rocket.x + randRange(-6, 6), y: rocket.y + 62,
+      x: rocket.x + randRange(-6, 6) * rocketScale(), y: rocket.y + 62 * rocketScale(),
       vx: randRange(-34, 34) - rocket.tilt * 80, vy: randRange(300, 540),
       life: randRange(0.3, 0.6), maxLife: 0.6,
       r: randRange(2.4, 6), color: ['220,250,255', '125,243,255', '46,200,255'][Math.floor(rand() * 3)], glow: true
@@ -621,7 +733,7 @@ function backToMenu() {
   gameoverEl.classList.add('hidden');
   pauseBtn.classList.remove('visible');
   menuEl.classList.remove('hidden');
-  refreshHud();
+  refreshHud(); refreshCoins(); refreshBonusLine();
 }
 function die() {
   state = 'dying';
@@ -635,10 +747,15 @@ function die() {
     best = score; isNewRecord = true;
     localStorage.setItem('rocketDodgeBest', String(best));
   }
+  lastCoinsGain = score + Math.floor(score * (speedFactor() - 1));
+  if (save.doubleT > 0) lastCoinsGain *= 2;
+  save.coins += lastCoinsGain;
+  persist(); refreshCoins();
 }
 function showGameOver() {
   state = 'gameover';
   finalScoreEl.textContent = score;
+  document.getElementById('final-coins').textContent = '+' + lastCoinsGain + ' 🪙';
   finalBestEl.textContent = best;
   newRecordEl.style.display = isNewRecord ? 'block' : 'none';
   gameoverEl.classList.remove('hidden');
@@ -662,7 +779,11 @@ document.getElementById('record-btn').addEventListener('click', () => {
   document.getElementById('record-value').textContent = best;
   recordSheet.classList.remove('hidden');
 });
-document.getElementById('shop-btn').addEventListener('click', () => shopSheet.classList.remove('hidden'));
+document.getElementById('shop-btn').addEventListener('click', () => { refreshShop(); shopSheet.classList.remove('hidden'); });
+for (const id of ['shrink', 'shield', 'slow', 'double']) {
+  document.getElementById('buy-' + id).addEventListener('click', () => buyBonus(id));
+}
+refreshCoins(); refreshBonusLine();
 document.getElementById('quit-btn').addEventListener('click', () => {
   quitSheet.classList.remove('hidden');
   try { window.close(); } catch (e) { /* le panneau À bientôt reste affiché */ }
@@ -721,7 +842,15 @@ document.addEventListener('visibilitychange', () => {
 function update(dt) {
   if (state === 'paused') return;
   time += dt;
-  const baseScroll = state === 'playing' ? 235 * speedFactor() : state === 'menu' ? 95 : 60;
+  if (state === 'playing') {
+    if (save.shrinkT > 0) save.shrinkT = Math.max(0, save.shrinkT - dt);
+    if (save.slowT > 0) save.slowT = Math.max(0, save.slowT - dt);
+    if (save.doubleT > 0) save.doubleT = Math.max(0, save.doubleT - dt);
+    if (invulnT > 0) invulnT = Math.max(0, invulnT - dt);
+    refreshBonusLine();
+  }
+  const slowK = save.slowT > 0 ? 0.75 : 1;
+  const baseScroll = state === 'playing' ? 235 * speedFactor() * slowK : state === 'menu' ? 95 : 60;
 
   for (const s of stars) {
     s.y += baseScroll * s.layer * dt;
@@ -766,7 +895,7 @@ function update(dt) {
   }
 
   /* Astéroïdes */
-  const fall = state === 'playing' ? 235 * speedFactor() : state === 'menu' ? 78 : 120;
+  const fall = state === 'playing' ? 235 * speedFactor() * slowK : state === 'menu' ? 78 : 120;
   for (const a of asteroids) {
     a.y += fall * a.speedMul * dt;
     a.x += a.drift * dt;
@@ -793,9 +922,18 @@ function update(dt) {
       refreshHud();
       blip(660 + Math.min(score, 40) * 7, 990 + Math.min(score, 40) * 7, 0.07, 0.045);
     }
-    if (state === 'playing' && collides(a)) die();
+    if (state === 'playing' && invulnT <= 0 && collides(a)) {
+      if (save.shields > 0) {
+        save.shields -= 1; invulnT = 1.6; a.dead = true;
+        shake = 8; flash = 0.3;
+        popups.push({ x: rocket.x, y: rocket.y - 90, life: 0.9, text: '🛡️' });
+        blip(300, 900, 0.22, 0.12, 'triangle');
+        if (navigator.vibrate) navigator.vibrate(50);
+        persist(); refreshBonusLine();
+      } else die();
+    }
   }
-  asteroids = asteroids.filter(a => a.y - a.r < H + 30);
+  asteroids = asteroids.filter(a => !a.dead && a.y - a.r < H + 30);
 
   /* Particules et popups */
   for (const p of particles) {
@@ -1187,6 +1325,9 @@ function drawRocket() {
   ctx.save();
   ctx.translate(rocket.x, rocket.y + bob);
   ctx.rotate(rocket.tilt);
+  const k = rocketScale();
+  ctx.scale(k, k);
+  if (invulnT > 0 && Math.floor(time * 14) % 2 === 0) ctx.globalAlpha = 0.35;
 
   drawGlow(0, 66, 110, '30,160,255', 0.45);
   drawGlow(0, -6, 86, '46,180,255', 0.16);
@@ -1225,6 +1366,12 @@ function drawRocket() {
   ctx.beginPath(); ctx.ellipse(0, 63, 8, 3.2, 0, 0, Math.PI * 2); ctx.fill();
 
   ctx.drawImage(rocketSprite, -70, -84, 140, 170);
+  ctx.globalAlpha = 1;
+  if (save.shields > 0 && state === 'playing') {
+    ctx.strokeStyle = 'rgba(125,243,255,.55)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 78 + Math.sin(time * 4) * 3, 0, Math.PI * 2); ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -1246,7 +1393,7 @@ function drawPopups() {
   for (const p of popups) {
     const alpha = clamp(p.life / 0.75, 0, 1);
     ctx.fillStyle = `rgba(140,230,255,${alpha})`;
-    ctx.fillText('+1', p.x, p.y);
+    ctx.fillText(p.text || '+1', p.x, p.y);
   }
 }
 
@@ -1286,7 +1433,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v15 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v16 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1328,7 +1475,8 @@ window.RocketDodge = {
   get state() { return state; },
   get score() { return score; },
   get asteroids() { return asteroids; },
-  rocket, startGame, pauseGame, resumeGame, backToMenu, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid
+  rocket, startGame, pauseGame, resumeGame, backToMenu, spawnAsteroid, speedFactor, spawnInterval, collides, makeAsteroid, save, buyBonus, die, rocketScale,
+  get lastCoinsGain() { return lastCoinsGain; }
 };
 
 /* ---------- PWA : mises à jour automatiques ---------- */
@@ -1340,7 +1488,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=15', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=16', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

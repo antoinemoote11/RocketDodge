@@ -90,3 +90,8 @@ seulement si le feeling est bon.
   l'aide au pouce du menu ; il ne reste que titre, fusée et boutons.
 - v15 (22 déc. 2026) : Antoine a demandé un onglet « Comment jouer »
   au-dessus du titre du menu, avec les explications du jeu.
+- v16 (22 déc. 2026) : Antoine a voulu des bonus en Boutique payés en
+  pièces gagnées selon la distance/multiplicateur, avec son idée de
+  Rétrécissement 5 min. Prix relevés par lui : Rétrécissement 500,
+  Bouclier 750, Ralentissement 600, Pièces doublées 1000. Gain =
+  score + score × (multiplicateur - 1), doublé si bonus actif.
