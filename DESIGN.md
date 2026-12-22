@@ -1,0 +1,36 @@
+# Rocket Dodge — design validé
+
+## Origine (Antoine, 22 déc. 2026)
+
+Jeu mobile 9:16 créé autrefois sur Godot, supprimé par erreur, jugé
+« assez addictif » par Antoine. Remake décidé ensemble : prototype PWA
+d'abord, testable sur son téléphone, dépôt GitHub, portage Godot ensuite
+seulement si le feeling est bon.
+
+## Concept d'origine — à garder
+
+- Fusée qui avance du bas vers le haut de l'écran
+- Fond espace noir étoilé
+- Astéroïdes de différentes formes : glacés, en terre, en lave
+- Ils apparaissent du haut et descendent jusqu'en bas, but : les éviter
+- Le pouce déplace la fusée de gauche à droite
+- Léger facteur d'accélération à chaque astéroïde évité
+
+## Décisions v1 (22 déc. 2026)
+
+- Nom de travail : **Rocket Dodge** (Antoine n'a pas redonné le nom
+  d'origine ; renommable)
+- Pas de tirs, pas de bonus, pas de vies : retrouver la sensation d'origine
+  avant d'ajouter quoi que ce soit
+- Score = astéroïdes évités ; record local
+- Vitesse ×(1 + 0,02 × score), intervalle d'apparition 0,98 s → 0,38 s
+- Génération avec passage garanti : jamais de mur infranchissable
+- Collision indulgente (rayon réduit) pour que les esquives de justesse
+  soient gratifiantes
+
+## En attente
+
+- Retour d'Antoine après test sur son téléphone : sensation de pilotage,
+  vitesse de départ, lisibilité des trois types d'astéroïdes
+- Ses idées d'ajouts éventuels (bonus, types spéciaux, niveaux…)
+- Décision de portage Godot / APK

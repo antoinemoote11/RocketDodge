@@ -1,0 +1,28 @@
+# Rocket Dodge 🚀
+
+Prototype PWA 9:16, remake du jeu mobile qu'Antoine avait créé sur Godot
+puis supprimé par erreur.
+
+**Concept d'origine, gardé tel quel :** une fusée avance du bas vers le haut
+de l'écran sur un fond spatial noir étoilé. Des astéroïdes glacés, terreux et
+de lave descendent du haut de l'écran. Le pouce déplace la fusée de gauche à
+droite pour les éviter, et chaque astéroïde évité accélère légèrement le jeu.
+
+## Jouer
+
+Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
+d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
+première visite, mises à jour automatiques.
+
+## Prototype v1
+
+- Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
+- Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
+- Astéroïdes glacés, terreux et de lave, formes et cratères générés
+- +1 point par astéroïde évité, vitesse ×(1 + 0,02 × score),
+  apparitions de plus en plus rapprochées, passage toujours garanti
+- Record sauvegardé sur le téléphone, sons synthétisés, vibration au crash
+- Aucun tir, aucun bonus : la simplicité addictive d'origine d'abord
+
+La suite se décidera après le test d'Antoine sur son téléphone.
+Un portage Godot avec APK Android reste possible si le feeling est bon.
