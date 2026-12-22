@@ -319,7 +319,7 @@
       <div class="shop-item">
         <span class="ico">🛡️</span>
         <div class="txt"><div class="name">BOUCLIER</div>
-        <div class="desc">Encaisse un choc à ta place, une seule fois. Stockable.</div>
+        <div class="desc">Encaisse un choc à ta place, une seule fois. Stockable, 3 maximum.</div>
         <div class="status" id="status-shield"></div></div>
         <button class="buy-btn" id="buy-shield">10 🪙</button>
       </div>
@@ -411,7 +411,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v27</div>
+  <div id="version">PROTOTYPE v28</div>
 </div>
 
 <script>
@@ -467,8 +467,10 @@ let isNewRecord = false;
 /* ---------- Pièces et bonus (Boutique, prix fixés par Antoine) ---------- */
 const PRICES = { shrink: 10, shield: 10, slow: 10, double: 10, laser: 10 }; // PRIX DE TEST (Antoine, 22 déc.) — vrais prix à restaurer : 500/750/600/1000, laser à fixer
 const DURATIONS = { shrink: 300, slow: 60, double: 300 }; // secondes de jeu
+const MAX_SHIELDS = 3; // cumul maximal de boucliers (Antoine, 22 déc.)
 let save = { coins: 0, shields: 0, shrinkT: 0, slowT: 0, doubleT: 0, lasers: 0 };
 try { Object.assign(save, JSON.parse(localStorage.getItem('rocketDodgeSave') || '{}')); } catch (e) {}
+save.shields = Math.min(save.shields, MAX_SHIELDS);
 let invulnT = 0;
 let laserCooldown = 0; // secondes avant le prochain tir (10 s entre chaque tir)
 let beams = []; // faisceaux laser en cours d'affichage
@@ -502,13 +504,15 @@ function refreshShop() {
     document.getElementById('status-' + id).textContent = status;
   };
   set('shrink', PRICES.shrink, save.shrinkT > 0 ? 'ACTIF · ' + fmtTime(save.shrinkT) + ' RESTANTES' : '');
-  set('shield', PRICES.shield, save.shields > 0 ? 'EN STOCK · ×' + save.shields : '');
+  set('shield', PRICES.shield, save.shields >= MAX_SHIELDS ? 'STOCK MAX · ×' + MAX_SHIELDS : save.shields > 0 ? 'EN STOCK · ×' + save.shields + ' / ' + MAX_SHIELDS : '');
+  if (save.shields >= MAX_SHIELDS) document.getElementById('buy-shield').disabled = true;
   set('slow', PRICES.slow, save.slowT > 0 ? 'ACTIF · ' + fmtTime(save.slowT) + ' RESTANTES' : '');
   set('double', PRICES.double, save.doubleT > 0 ? 'ACTIF · ' + fmtTime(save.doubleT) + ' RESTANTES' : '');
   set('laser', PRICES.laser, save.lasers > 0 ? 'EN STOCK · ' + save.lasers + ' TIRS' : '');
 }
 function buyBonus(id) {
   if (save.coins < PRICES[id]) return;
+  if (id === 'shield' && save.shields >= MAX_SHIELDS) return;
   save.coins -= PRICES[id];
   if (id === 'shield') save.shields += 1;
   else if (id === 'laser') save.lasers += 10;
@@ -1620,7 +1624,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v27 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v28 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1676,7 +1680,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=27', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=28', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

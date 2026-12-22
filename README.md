@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v27
+## Prototype v28
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -133,3 +133,7 @@ V27 : musique synthétisée en direct (mélange choisi par Antoine entre
 synthwave spatial et ambient planant : boucle Am–F–C–G, basse pulsée,
 arpège doux, nappes planantes), tempo qui monte légèrement avec la
 vitesse, volume réduit au menu et en pause, coupée par l'option Son.
+
+V28 : cumul de boucliers plafonné à 3 (demande d'Antoine) ; bouton
+Boutique désactivé au maximum, statut « STOCK MAX · ×3 », stock
+existant ramené à 3 si supérieur.
