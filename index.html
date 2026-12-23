@@ -164,10 +164,11 @@
   }
   body.in-menu #bonus-line { opacity: 0; }
   .shop-balance { font-size: 19px; font-weight: 900; color: #ffd76a; letter-spacing: .1em; margin: 0 0 4px; }
-  #shop-sheet, #levels-sheet { overflow: hidden; }
+  #levels-sheet { overflow: hidden; }
+  #shop-sheet { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   #shop-sheet { background: radial-gradient(120% 90% at 50% 0%, #342810, #080603); }
   #shop-sheet::before, #levels-sheet::before, #shop-sheet::after, #levels-sheet::after {
-    content: ''; position: absolute; inset: -60% 0; pointer-events: none;
+    content: ''; position: fixed; inset: 0; pointer-events: none;
     background-repeat: repeat; will-change: transform;
   }
   #shop-sheet::before, #levels-sheet::before {
@@ -193,7 +194,7 @@
     background-size: 400px 380px;
     animation: starDrift 10s linear infinite, starTwinkle 2.2s ease-in-out infinite alternate;
   }
-  @keyframes starDrift { from { transform: translateY(-260px); } to { transform: translateY(260px); } }
+  @keyframes starDrift { from { background-position-y: -380px; } to { background-position-y: 380px; } }
   @keyframes starTwinkle { from { opacity: .55; } to { opacity: 1; } }
   #shop-sheet .panel, #levels-sheet .panel { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) {
@@ -565,7 +566,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v40</div>
+  <div id="version">PROTOTYPE v41</div>
 </div>
 
 <script>
@@ -1852,7 +1853,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v40 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v41 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1911,7 +1912,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=40', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=41', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

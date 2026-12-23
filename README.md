@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v40
+## Prototype v41
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -195,3 +195,8 @@ Boutique. Respecte prefers-reduced-motion.
 V40 : étoiles des fonds animés agrandies, plus nombreuses et
 plus lumineuses (QA v39 : effet trop discret), défilement un
 peu plus rapide.
+
+V41 : correctif défilement Boutique (bug signalé par Antoine :
+le overflow hidden des fonds animés bloquait le défilement du
+panneau). Étoiles en position fixe, défilement par
+background-position.
