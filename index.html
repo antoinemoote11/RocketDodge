@@ -257,7 +257,13 @@
   .panel .best-line { margin: 8px 0 22px; }
   .panel .big-btn { min-width: 220px; }
   #levels-sheet .panel { width: min(384px, 100%); padding: 24px 18px 20px; }
-  .level-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 14px; }
+  .level-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 14px;
+    max-height: min(56vh, 540px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding: 2px; }
+  .level-list::-webkit-scrollbar { display: none; }
+  #levels-sheet { overflow: hidden; }
+  .sheet { scrollbar-width: none; }
+  .sheet::-webkit-scrollbar { display: none; }
   .level-card {
     appearance: none; cursor: pointer; width: 100%;
     display: flex; align-items: center; gap: 14px; padding: 13px 16px;
@@ -477,7 +483,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v31</div>
+  <div id="version">PROTOTYPE v32</div>
 </div>
 
 <script>
@@ -1762,7 +1768,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v31 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v32 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1821,7 +1827,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=31', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=32', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

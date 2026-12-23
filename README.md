@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v31
+## Prototype v32
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -154,3 +154,6 @@ V31 : menu des niveaux refait en cartes verticales avec jauge
 jauge de difficulté en segments, objectif en étoile dessinée,
 cadenas dessiné sur les verrouillés, coche dorée sur les réussis,
 presque plus d'écriture. Liste défilable au doigt.
+
+V32 : correctifs QA de l'écran des niveaux (barre de défilement
+masquée, seule la liste des cartes défile, titre et RETOUR fixes).
