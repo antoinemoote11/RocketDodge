@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v38
+## Prototype v39
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -185,3 +185,9 @@ V38 : niveaux 21 à 30 ajoutés (demande d'Antoine) : objectif
 +10 par niveau après le 20 (710, 720, … 800), vitesse qui
 monte encore plus doucement après le niveau 20 (+0,03 par
 niveau), bonus +100 pièces à la première réussite.
+
+V39 : arrière-plans animés Boutique et Niveaux (demande
+d'Antoine) : deux couches d'étoiles qui défilent vers le bas
+à des vitesses différentes (parallaxe), scintillement,
+nébuleuses violette/rose pour les niveaux et dorée pour la
+Boutique. Respecte prefers-reduced-motion.
