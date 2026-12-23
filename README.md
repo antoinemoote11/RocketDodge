@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v37
+## Prototype v38
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -180,3 +180,8 @@ V37 : niveaux 11 à 20 ajoutés (demande d'Antoine) : objectif
 continue de monter plus doucement après le niveau 10
 (+0,06 par niveau au lieu de +0,12), bonus +100 pièces à la
 première réussite comme les autres.
+
+V38 : niveaux 21 à 30 ajoutés (demande d'Antoine) : objectif
++10 par niveau après le 20 (710, 720, … 800), vitesse qui
+monte encore plus doucement après le niveau 20 (+0,03 par
+niveau), bonus +100 pièces à la première réussite.

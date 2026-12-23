@@ -471,6 +471,16 @@
         <button id="level-18" class="level-card"><span class="lv-num">18</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-18"></span></button>
         <button id="level-19" class="level-card"><span class="lv-num">19</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-19"></span></button>
         <button id="level-20" class="level-card"><span class="lv-num">20</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-20"></span></button>
+        <button id="level-21" class="level-card"><span class="lv-num">21</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-21"></span></button>
+        <button id="level-22" class="level-card"><span class="lv-num">22</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-22"></span></button>
+        <button id="level-23" class="level-card"><span class="lv-num">23</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-23"></span></button>
+        <button id="level-24" class="level-card"><span class="lv-num">24</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-24"></span></button>
+        <button id="level-25" class="level-card"><span class="lv-num">25</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-25"></span></button>
+        <button id="level-26" class="level-card"><span class="lv-num">26</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-26"></span></button>
+        <button id="level-27" class="level-card"><span class="lv-num">27</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-27"></span></button>
+        <button id="level-28" class="level-card"><span class="lv-num">28</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-28"></span></button>
+        <button id="level-29" class="level-card"><span class="lv-num">29</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-29"></span></button>
+        <button id="level-30" class="level-card"><span class="lv-num">30</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-30"></span></button>
       </div>
       <button id="levels-back" class="ghost-btn">RETOUR</button>
     </div>
@@ -514,7 +524,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v37</div>
+  <div id="version">PROTOTYPE v38</div>
 </div>
 
 <script>
@@ -560,7 +570,7 @@ const TYPES = ['ice', 'earth', 'lava'];
 let state = 'menu'; // menu | playing | paused | dying | gameover | won
 let mode = 'infinite'; // infinite | level
 let currentLevel = 1;
-function targetFor(n) { return n <= 10 ? n * 50 : 500 + (n - 10) * 20; }
+function targetFor(n) { return n <= 10 ? n * 50 : n <= 20 ? 500 + (n - 10) * 20 : 700 + (n - 20) * 10; }
 function levelTarget() { return targetFor(currentLevel); }
 let score = 0;
 let best = Number(localStorage.getItem('rocketDodgeBest') || 0);
@@ -674,7 +684,7 @@ function speedFactor() {
   if (mode === 'level') {
     // Vitesse adaptée : départ plus rapide à chaque niveau, montée douce
     const progress = Math.min(1, score / levelTarget());
-    const base = currentLevel <= 10 ? 1 + (currentLevel - 1) * 0.12 : 2.08 + (currentLevel - 10) * 0.06;
+    const base = currentLevel <= 10 ? 1 + (currentLevel - 1) * 0.12 : currentLevel <= 20 ? 2.08 + (currentLevel - 10) * 0.06 : 2.68 + (currentLevel - 20) * 0.03;
     return base + progress * 0.35;
   }
   return 1 + score * 0.02;
@@ -1038,7 +1048,7 @@ function winLevel() {
   document.getElementById('win-title').textContent = 'NIVEAU ' + currentLevel + ' RÉUSSI';
   document.getElementById('win-coins').textContent = '+' + lastCoinsGain + ' 🪙';
   document.getElementById('win-bonus').textContent = firstTime ? 'DONT BONUS DE PREMIÈRE RÉUSSITE +100' : 'BONUS DÉJÀ GAGNÉ';
-  document.getElementById('next-level-btn').style.display = currentLevel < 20 ? '' : 'none';
+  document.getElementById('next-level-btn').style.display = currentLevel < 30 ? '' : 'none';
   document.getElementById('win-sheet').classList.remove('hidden');
   blip(660, 990, 0.18, 0.1, 'triangle');
   setTimeout(() => blip(880, 1320, 0.22, 0.1, 'triangle'), 160);
@@ -1048,7 +1058,7 @@ const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="#ff7ad9"/></svg>';
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="#4df0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function refreshLevels() {
-  for (let n = 1; n <= 20; n++) {
+  for (let n = 1; n <= 30; n++) {
     const btn = document.getElementById('level-' + n);
     const right = document.getElementById('level-right-' + n);
     const done = n <= save.levelsDone, unlocked = n <= save.levelsDone + 1;
@@ -1070,10 +1080,10 @@ document.getElementById('mode-levels-btn').addEventListener('click', () => {
 });
 document.getElementById('mode-back').addEventListener('click', () => document.getElementById('mode-sheet').classList.add('hidden'));
 document.getElementById('levels-back').addEventListener('click', () => document.getElementById('levels-sheet').classList.add('hidden'));
-for (let n = 1; n <= 20; n++) {
+for (let n = 1; n <= 30; n++) {
   document.getElementById('level-' + n).addEventListener('click', () => startGame('level', n));
 }
-document.getElementById('next-level-btn').addEventListener('click', () => startGame('level', Math.min(20, currentLevel + 1)));
+document.getElementById('next-level-btn').addEventListener('click', () => startGame('level', Math.min(30, currentLevel + 1)));
 document.getElementById('win-menu-btn').addEventListener('click', backToMenu);
 const splashEl = document.getElementById('splash');
 let splashGone = false;
@@ -1801,7 +1811,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v37 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v38 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1860,7 +1870,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=37', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=38', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
