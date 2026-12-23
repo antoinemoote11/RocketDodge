@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v35
+## Prototype v36
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -170,3 +170,7 @@ fondu sur les bords de la liste défilante).
 V35 : Boutique noir et or (maquette D choisie par Antoine) :
 cartes sombres bordées d'or, icônes dorées dessinées en
 médaillon (fini les emojis), fond doré plein écran.
+
+V36 : finitions QA Boutique (fond opaque, RETOUR doré, pièce
+dessinée au lieu de l'emoji dans le solde et les prix, icônes
+rétrécissement et laser agrandies).
