@@ -70,6 +70,8 @@
     transition: transform .12s ease;
   }
   #score.pulse { transform: scale(1.14); }
+  body.level-mode #hud-best { visibility: hidden; }
+  body.level-mode #score { font-size: 40px; margin-top: 6px; }
   #pause-btn {
     position: absolute; top: calc(64px + env(safe-area-inset-top)); left: 14px; z-index: 8;
     width: 38px; height: 38px; border-radius: 50%;
@@ -566,7 +568,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v41</div>
+  <div id="version">PROTOTYPE v42</div>
 </div>
 
 <script>
@@ -991,6 +993,7 @@ soundToggle.addEventListener('click', () => {
 
 /* ---------- Déroulement ---------- */
 function refreshHud() {
+  document.body.classList.toggle('level-mode', mode === 'level');
   scoreEl.textContent = mode === 'level' ? score + '/' + levelTarget() : score;
   bestEl.textContent = best;
   speedEl.textContent = '×' + speedFactor().toFixed(2);
@@ -1853,7 +1856,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v41 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v42 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1912,7 +1915,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=41', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=42', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
