@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v34
+## Prototype v35
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -166,3 +166,7 @@ cyan électrique, étoile rose, cadenas violet clair.
 V34 : finitions QA du menu niveaux néon (fond violet plein
 écran derrière le panneau, cadenas plus grands et plus clairs,
 fondu sur les bords de la liste défilante).
+
+V35 : Boutique noir et or (maquette D choisie par Antoine) :
+cartes sombres bordées d'or, icônes dorées dessinées en
+médaillon (fini les emojis), fond doré plein écran.
