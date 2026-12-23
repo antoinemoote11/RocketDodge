@@ -263,7 +263,9 @@
     max-height: min(56vh, 540px); overflow-y: auto; -webkit-overflow-scrolling: touch;
     scrollbar-width: none; padding: 4px; }
   .level-list::-webkit-scrollbar { display: none; }
-  #levels-sheet { overflow: hidden; }
+  #levels-sheet { overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, rgba(58,16,110,.94), rgba(10,3,28,.97)); }
+  .level-list { -webkit-mask-image: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
   .sheet { scrollbar-width: none; }
   .sheet::-webkit-scrollbar { display: none; }
   .level-card {
@@ -287,7 +289,7 @@
   .level-card .lv-gauge i.on { background: linear-gradient(180deg, #a8fbff, #00d8f0); box-shadow: 0 0 8px rgba(0,230,255,.8); }
   .level-card .lv-right { flex: 0 0 64px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
     font-size: 16px; font-weight: 900; color: #ffd8f4; }
-  .level-card .lv-right svg { width: 21px; height: 21px; flex: 0 0 21px; filter: drop-shadow(0 0 5px rgba(255,80,210,.8)); }
+  .level-card .lv-right svg { width: 24px; height: 24px; flex: 0 0 24px; filter: drop-shadow(0 0 5px rgba(255,80,210,.8)); }
   .level-card.open { border-color: #ff3cc8; box-shadow: 0 0 22px rgba(255,60,200,.75), inset 0 0 22px rgba(255,60,200,.22); }
   .level-card.open .lv-num { background: radial-gradient(circle at 35% 30%, #ff8ae0, #e0109e);
     border-color: #ffc4f0; box-shadow: 0 0 16px rgba(255,80,210,.85); }
@@ -489,7 +491,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v33</div>
+  <div id="version">PROTOTYPE v34</div>
 </div>
 
 <script>
@@ -1017,7 +1019,7 @@ function winLevel() {
   setTimeout(() => blip(880, 1320, 0.22, 0.1, 'triangle'), 160);
   if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
 }
-const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#c9a8ff" stroke-width="2.4"/><rect x="5" y="11" width="14" height="9" rx="2.4" fill="#c9a8ff"/><circle cx="12" cy="15.4" r="1.9" fill="#101c3c"/></svg>';
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#e2ccff" stroke-width="2.4"/><rect x="5" y="11" width="14" height="9" rx="2.4" fill="#e2ccff"/><circle cx="12" cy="15.4" r="1.9" fill="#101c3c"/></svg>';
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="#ff7ad9"/></svg>';
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="#4df0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function refreshLevels() {
@@ -1774,7 +1776,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v33 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v34 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1833,7 +1835,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=33', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=34', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
