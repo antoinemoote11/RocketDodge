@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v42
+## Prototype v43
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -204,3 +204,9 @@ background-position.
 V42 : HUD mode Niveaux corrigé (capture d'Antoine : objectif
 65/100 énorme qui masquait vitesse et record) : score réduit
 en mode Niveau, record masqué dans ce mode.
+
+V43 : premiers niveaux accélérés (verdict d'Antoine après les
+3 premiers : trop lents) : départ niveau 1 à ×1,20 au lieu de
+×1,00, montée +0,10 par niveau jusqu'au 10 (vitesse de fin de
+niveau 10 quasi inchangée), astéroïdes un peu plus fréquents
+dès le départ.

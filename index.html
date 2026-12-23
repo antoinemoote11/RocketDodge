@@ -568,7 +568,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v42</div>
+  <div id="version">PROTOTYPE v43</div>
 </div>
 
 <script>
@@ -728,7 +728,7 @@ function speedFactor() {
   if (mode === 'level') {
     // Vitesse adaptée : départ plus rapide à chaque niveau, montée douce
     const progress = Math.min(1, score / levelTarget());
-    const base = currentLevel <= 10 ? 1 + (currentLevel - 1) * 0.12 : currentLevel <= 20 ? 2.08 + (currentLevel - 10) * 0.06 : 2.68 + (currentLevel - 20) * 0.03;
+    const base = currentLevel <= 10 ? 1.2 + (currentLevel - 1) * 0.1 : currentLevel <= 20 ? 2.1 + (currentLevel - 10) * 0.06 : 2.7 + (currentLevel - 20) * 0.03;
     return base + progress * 0.35;
   }
   return 1 + score * 0.02;
@@ -736,7 +736,7 @@ function speedFactor() {
 function spawnInterval() {
   if (mode === 'level') {
     const progress = Math.min(1, score / levelTarget());
-    return Math.max(0.42, 0.98 - (currentLevel - 1) * 0.045 - progress * 0.18);
+    return Math.max(0.42, 0.88 - (currentLevel - 1) * 0.04 - progress * 0.18);
   }
   return Math.max(0.38, 0.98 - score * 0.0075);
 }
@@ -1856,7 +1856,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v42 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v43 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1915,7 +1915,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=42', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=43', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
