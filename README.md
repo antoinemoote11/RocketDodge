@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v30
+## Prototype v31
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -148,3 +148,9 @@ des vitesses du mode Infini), écran de victoire avec niveau suivant.
 V30 : correctifs QA visuelle des écrans de modes (boutons INFINI /
 NIVEAUX / RETOUR de même largeur, texte des tuiles de niveaux réduit
 pour ne plus déborder, ligne « BONUS +100 » sur le niveau ouvert).
+
+V31 : menu des niveaux refait en cartes verticales avec jauge
+(maquette C choisie par Antoine parmi trois) : numéro en cercle,
+jauge de difficulté en segments, objectif en étoile dessinée,
+cadenas dessiné sur les verrouillés, coche dorée sur les réussis,
+presque plus d'écriture. Liste défilable au doigt.

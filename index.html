@@ -256,10 +256,33 @@
   .final-label { font-size: 10px; font-weight: 700; letter-spacing: .34em; text-indent: .34em; color: #9db4e8; }
   .panel .best-line { margin: 8px 0 22px; }
   .panel .big-btn { min-width: 220px; }
-  .level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
-  .level-btn { white-space: pre-line; line-height: 1.55; padding: 12px 4px; font-size: 11.5px; letter-spacing: .08em; }
-  .level-btn.done { border-color: rgba(255,215,106,.75); color: #ffd76a; }
-  .level-btn:disabled { opacity: .38; }
+  #levels-sheet .panel { width: min(384px, 100%); padding: 24px 18px 20px; }
+  .level-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 14px; }
+  .level-card {
+    appearance: none; cursor: pointer; width: 100%;
+    display: flex; align-items: center; gap: 14px; padding: 13px 16px;
+    border-radius: 18px; border: 2px solid rgba(90,140,220,.55);
+    background: linear-gradient(180deg, rgba(18,32,72,.92), rgba(10,18,44,.92));
+    font: inherit; color: #d7e4ff; transition: transform .1s ease, filter .1s ease;
+  }
+  .level-card:active { transform: scale(.98); filter: brightness(1.2); }
+  .level-card .lv-num {
+    flex: 0 0 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #a9c2e8;
+    background: rgba(30,48,96,.9); border: 2px solid rgba(110,160,230,.6);
+  }
+  .level-card .lv-gauge { flex: 1; display: flex; gap: 5px; }
+  .level-card .lv-gauge i { flex: 1; height: 18px; border-radius: 5px; background: rgba(52,74,140,.55); }
+  .level-card .lv-gauge i.on { background: linear-gradient(180deg, #ffe9a8, #ffb03a); }
+  .level-card .lv-right { flex: 0 0 64px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    font-size: 16px; font-weight: 900; color: #ffedbe; }
+  .level-card .lv-right svg { width: 20px; height: 20px; flex: 0 0 20px; }
+  .level-card.open { border-color: rgba(255,205,70,.9); background: linear-gradient(180deg, rgba(74,52,10,.94), rgba(44,30,6,.94)); }
+  .level-card.open .lv-num { background: linear-gradient(180deg, #ffd76a, #f59b00); border-color: #fff0be; color: #3c2002; }
+  .level-card.done { border-color: rgba(255,215,106,.55); }
+  .level-card.done .lv-num { background: linear-gradient(180deg, #2a4a8a, #16294f); border-color: rgba(255,215,106,.8); color: #ffd76a; }
+  .level-card:disabled { opacity: .55; cursor: default; }
 </style>
 </head>
 <body class="in-menu">
@@ -400,17 +423,17 @@
   <div id="levels-sheet" class="overlay sheet hidden">
     <div class="panel">
       <h2>NIVEAUX</h2>
-      <div class="level-grid">
-        <button id="level-1" class="ghost-btn level-btn">NIVEAU 1</button>
-        <button id="level-2" class="ghost-btn level-btn">NIVEAU 2</button>
-        <button id="level-3" class="ghost-btn level-btn">NIVEAU 3</button>
-        <button id="level-4" class="ghost-btn level-btn">NIVEAU 4</button>
-        <button id="level-5" class="ghost-btn level-btn">NIVEAU 5</button>
-        <button id="level-6" class="ghost-btn level-btn">NIVEAU 6</button>
-        <button id="level-7" class="ghost-btn level-btn">NIVEAU 7</button>
-        <button id="level-8" class="ghost-btn level-btn">NIVEAU 8</button>
-        <button id="level-9" class="ghost-btn level-btn">NIVEAU 9</button>
-        <button id="level-10" class="ghost-btn level-btn">NIVEAU 10</button>
+      <div class="level-list">
+        <button id="level-1" class="level-card"><span class="lv-num">1</span><span class="lv-gauge"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-1"></span></button>
+        <button id="level-2" class="level-card"><span class="lv-num">2</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-2"></span></button>
+        <button id="level-3" class="level-card"><span class="lv-num">3</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-3"></span></button>
+        <button id="level-4" class="level-card"><span class="lv-num">4</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-4"></span></button>
+        <button id="level-5" class="level-card"><span class="lv-num">5</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-5"></span></button>
+        <button id="level-6" class="level-card"><span class="lv-num">6</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-6"></span></button>
+        <button id="level-7" class="level-card"><span class="lv-num">7</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="lv-right" id="level-right-7"></span></button>
+        <button id="level-8" class="level-card"><span class="lv-num">8</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="lv-right" id="level-right-8"></span></button>
+        <button id="level-9" class="level-card"><span class="lv-num">9</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="lv-right" id="level-right-9"></span></button>
+        <button id="level-10" class="level-card"><span class="lv-num">10</span><span class="lv-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lv-right" id="level-right-10"></span></button>
       </div>
       <button id="levels-back" class="ghost-btn">RETOUR</button>
     </div>
@@ -454,7 +477,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v30</div>
+  <div id="version">PROTOTYPE v31</div>
 </div>
 
 <script>
@@ -982,13 +1005,18 @@ function winLevel() {
   setTimeout(() => blip(880, 1320, 0.22, 0.1, 'triangle'), 160);
   if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
 }
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#9db4e8" stroke-width="2.4"/><rect x="5" y="11" width="14" height="9" rx="2.4" fill="#9db4e8"/><circle cx="12" cy="15.4" r="1.9" fill="#101c3c"/></svg>';
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="#ffd76a"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="#ffd76a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function refreshLevels() {
   for (let n = 1; n <= 10; n++) {
     const btn = document.getElementById('level-' + n);
+    const right = document.getElementById('level-right-' + n);
     const done = n <= save.levelsDone, unlocked = n <= save.levelsDone + 1;
-    btn.textContent = 'NIVEAU ' + n + '\nOBJECTIF ' + (n * 50) + (done ? '\nRÉUSSI' : unlocked ? '\nBONUS +100' : '\nVERROUILLÉ');
     btn.disabled = !unlocked;
     btn.classList.toggle('done', done);
+    btn.classList.toggle('open', unlocked && !done);
+    right.innerHTML = done ? CHECK_SVG + (n * 50) : unlocked ? STAR_SVG + (n * 50) : LOCK_SVG;
   }
 }
 document.getElementById('play-btn').addEventListener('click', () => {
@@ -1734,7 +1762,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v30 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v31 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1793,7 +1821,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=30', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=31', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
