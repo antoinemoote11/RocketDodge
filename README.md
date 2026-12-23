@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v39
+## Prototype v40
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -191,3 +191,7 @@ d'Antoine) : deux couches d'étoiles qui défilent vers le bas
 à des vitesses différentes (parallaxe), scintillement,
 nébuleuses violette/rose pour les niveaux et dorée pour la
 Boutique. Respecte prefers-reduced-motion.
+
+V40 : étoiles des fonds animés agrandies, plus nombreuses et
+plus lumineuses (QA v39 : effet trop discret), défilement un
+peu plus rapide.
