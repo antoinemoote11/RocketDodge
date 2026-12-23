@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v36
+## Prototype v37
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -174,3 +174,9 @@ médaillon (fini les emojis), fond doré plein écran.
 V36 : finitions QA Boutique (fond opaque, RETOUR doré, pièce
 dessinée au lieu de l'emoji dans le solde et les prix, icônes
 rétrécissement et laser agrandies).
+
+V37 : niveaux 11 à 20 ajoutés (demande d'Antoine) : objectif
++20 par niveau après le 10 (520, 540, … 700), vitesse qui
+continue de monter plus doucement après le niveau 10
+(+0,06 par niveau au lieu de +0,12), bonus +100 pièces à la
+première réussite comme les autres.
