@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v28
+## Prototype v29
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -137,3 +137,10 @@ vitesse, volume réduit au menu et en pause, coupée par l'option Son.
 V28 : cumul de boucliers plafonné à 3 (demande d'Antoine) ; bouton
 Boutique désactivé au maximum, statut « STOCK MAX · ×3 », stock
 existant ramené à 3 si supérieur.
+
+V29 : deux modes de jeu (demande d'Antoine). JOUER ouvre le choix
+INFINI (jeu actuel) ou NIVEAUX : 10 niveaux débloqués dans l'ordre,
+objectifs 50 à 500 points, +100 pièces à la première réussite de
+chaque niveau (une seule fois), progression sauvegardée, vitesse
+adaptée par niveau (départ plus rapide, montée douce, plafond loin
+des vitesses du mode Infini), écran de victoire avec niveau suivant.
