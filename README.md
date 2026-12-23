@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v32
+## Prototype v33
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -157,3 +157,8 @@ presque plus d'écriture. Liste défilable au doigt.
 
 V32 : correctifs QA de l'écran des niveaux (barre de défilement
 masquée, seule la liste des cartes défile, titre et RETOUR fixes).
+
+V33 : menu des niveaux en néon arcade (maquette D choisie par
+Antoine parmi six) : fond violet, cartes bordées de néon violet
+avec halo, niveau ouvert rose lumineux, réussis cyan, jauge
+cyan électrique, étoile rose, cadenas violet clair.

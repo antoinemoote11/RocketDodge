@@ -256,10 +256,12 @@
   .final-label { font-size: 10px; font-weight: 700; letter-spacing: .34em; text-indent: .34em; color: #9db4e8; }
   .panel .best-line { margin: 8px 0 22px; }
   .panel .big-btn { min-width: 220px; }
-  #levels-sheet .panel { width: min(384px, 100%); padding: 24px 18px 20px; }
-  .level-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 14px;
+  #levels-sheet .panel { width: min(384px, 100%); padding: 24px 18px 20px;
+    background: linear-gradient(180deg, rgba(30,8,64,.96), rgba(14,4,36,.97));
+    border-color: rgba(200,110,255,.55); box-shadow: 0 0 34px rgba(160,60,255,.35), 0 18px 50px rgba(0,0,0,.55); }
+  .level-list { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 14px;
     max-height: min(56vh, 540px); overflow-y: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; padding: 2px; }
+    scrollbar-width: none; padding: 4px; }
   .level-list::-webkit-scrollbar { display: none; }
   #levels-sheet { overflow: hidden; }
   .sheet { scrollbar-width: none; }
@@ -267,28 +269,32 @@
   .level-card {
     appearance: none; cursor: pointer; width: 100%;
     display: flex; align-items: center; gap: 14px; padding: 13px 16px;
-    border-radius: 18px; border: 2px solid rgba(90,140,220,.55);
-    background: linear-gradient(180deg, rgba(18,32,72,.92), rgba(10,18,44,.92));
-    font: inherit; color: #d7e4ff; transition: transform .1s ease, filter .1s ease;
+    border-radius: 22px; border: 3px solid rgba(150,80,255,.85);
+    background: linear-gradient(180deg, rgba(38,12,82,.95), rgba(22,6,54,.95));
+    box-shadow: 0 0 14px rgba(150,80,255,.45), inset 0 0 18px rgba(120,50,255,.18);
+    font: inherit; color: #f2e6ff; transition: transform .1s ease, filter .1s ease;
   }
-  .level-card:active { transform: scale(.98); filter: brightness(1.2); }
+  .level-card:active { transform: scale(.98); filter: brightness(1.25); }
   .level-card .lv-num {
     flex: 0 0 52px; height: 52px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 900; color: #a9c2e8;
-    background: rgba(30,48,96,.9); border: 2px solid rgba(110,160,230,.6);
+    font-size: 24px; font-weight: 900; color: #fff;
+    background: radial-gradient(circle at 35% 30%, #7a4ae0, #3c1a7a);
+    border: 3px solid rgba(190,140,255,.9); box-shadow: 0 0 12px rgba(160,90,255,.55);
   }
   .level-card .lv-gauge { flex: 1; display: flex; gap: 5px; }
-  .level-card .lv-gauge i { flex: 1; height: 18px; border-radius: 5px; background: rgba(52,74,140,.55); }
-  .level-card .lv-gauge i.on { background: linear-gradient(180deg, #ffe9a8, #ffb03a); }
+  .level-card .lv-gauge i { flex: 1; height: 15px; border-radius: 5px; background: rgba(70,44,140,.75); }
+  .level-card .lv-gauge i.on { background: linear-gradient(180deg, #a8fbff, #00d8f0); box-shadow: 0 0 8px rgba(0,230,255,.8); }
   .level-card .lv-right { flex: 0 0 64px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
-    font-size: 16px; font-weight: 900; color: #ffedbe; }
-  .level-card .lv-right svg { width: 20px; height: 20px; flex: 0 0 20px; }
-  .level-card.open { border-color: rgba(255,205,70,.9); background: linear-gradient(180deg, rgba(74,52,10,.94), rgba(44,30,6,.94)); }
-  .level-card.open .lv-num { background: linear-gradient(180deg, #ffd76a, #f59b00); border-color: #fff0be; color: #3c2002; }
-  .level-card.done { border-color: rgba(255,215,106,.55); }
-  .level-card.done .lv-num { background: linear-gradient(180deg, #2a4a8a, #16294f); border-color: rgba(255,215,106,.8); color: #ffd76a; }
-  .level-card:disabled { opacity: .55; cursor: default; }
+    font-size: 16px; font-weight: 900; color: #ffd8f4; }
+  .level-card .lv-right svg { width: 21px; height: 21px; flex: 0 0 21px; filter: drop-shadow(0 0 5px rgba(255,80,210,.8)); }
+  .level-card.open { border-color: #ff3cc8; box-shadow: 0 0 22px rgba(255,60,200,.75), inset 0 0 22px rgba(255,60,200,.22); }
+  .level-card.open .lv-num { background: radial-gradient(circle at 35% 30%, #ff8ae0, #e0109e);
+    border-color: #ffc4f0; box-shadow: 0 0 16px rgba(255,80,210,.85); }
+  .level-card.done { border-color: rgba(0,230,255,.8); box-shadow: 0 0 14px rgba(0,220,255,.45), inset 0 0 18px rgba(0,200,255,.15); }
+  .level-card.done .lv-num { background: radial-gradient(circle at 35% 30%, #35c8e8, #0a5a8a);
+    border-color: #a8f4ff; box-shadow: 0 0 12px rgba(0,220,255,.7); }
+  .level-card:disabled { opacity: .62; cursor: default; }
 </style>
 </head>
 <body class="in-menu">
@@ -483,7 +489,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v32</div>
+  <div id="version">PROTOTYPE v33</div>
 </div>
 
 <script>
@@ -1011,9 +1017,9 @@ function winLevel() {
   setTimeout(() => blip(880, 1320, 0.22, 0.1, 'triangle'), 160);
   if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
 }
-const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#9db4e8" stroke-width="2.4"/><rect x="5" y="11" width="14" height="9" rx="2.4" fill="#9db4e8"/><circle cx="12" cy="15.4" r="1.9" fill="#101c3c"/></svg>';
-const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="#ffd76a"/></svg>';
-const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="#ffd76a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#c9a8ff" stroke-width="2.4"/><rect x="5" y="11" width="14" height="9" rx="2.4" fill="#c9a8ff"/><circle cx="12" cy="15.4" r="1.9" fill="#101c3c"/></svg>';
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="#ff7ad9"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="#4df0ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function refreshLevels() {
   for (let n = 1; n <= 10; n++) {
     const btn = document.getElementById('level-' + n);
@@ -1768,7 +1774,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v32 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v33 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1827,7 +1833,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=32', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=33', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);
