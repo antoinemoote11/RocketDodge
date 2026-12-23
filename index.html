@@ -257,7 +257,7 @@
   .panel .best-line { margin: 8px 0 22px; }
   .panel .big-btn { min-width: 220px; }
   .level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
-  .level-btn { white-space: pre-line; line-height: 1.5; padding: 12px 8px; font-size: 13px; }
+  .level-btn { white-space: pre-line; line-height: 1.55; padding: 12px 4px; font-size: 11.5px; letter-spacing: .08em; }
   .level-btn.done { border-color: rgba(255,215,106,.75); color: #ffd76a; }
   .level-btn:disabled { opacity: .38; }
 </style>
@@ -391,9 +391,9 @@
   <div id="mode-sheet" class="overlay sheet hidden">
     <div class="panel">
       <h2>MODE DE JEU</h2>
-      <button id="mode-infinite-btn" class="big-btn" style="margin-top:20px">INFINI</button>
-      <button id="mode-levels-btn" class="ghost-btn" style="margin-top:12px">NIVEAUX</button>
-      <button id="mode-back" class="ghost-btn" style="margin-top:12px">RETOUR</button>
+      <button id="mode-infinite-btn" class="big-btn" style="margin-top:20px;width:250px">INFINI</button>
+      <button id="mode-levels-btn" class="ghost-btn" style="margin-top:12px;width:250px">NIVEAUX</button>
+      <button id="mode-back" class="ghost-btn" style="margin-top:12px;width:250px">RETOUR</button>
     </div>
   </div>
 
@@ -454,7 +454,7 @@
     </div>
   </div>
 
-  <div id="version">PROTOTYPE v29</div>
+  <div id="version">PROTOTYPE v30</div>
 </div>
 
 <script>
@@ -986,7 +986,7 @@ function refreshLevels() {
   for (let n = 1; n <= 10; n++) {
     const btn = document.getElementById('level-' + n);
     const done = n <= save.levelsDone, unlocked = n <= save.levelsDone + 1;
-    btn.textContent = 'NIVEAU ' + n + '\nOBJECTIF ' + (n * 50) + (done ? '\nRÉUSSI' : unlocked ? '' : '\nVERROUILLÉ');
+    btn.textContent = 'NIVEAU ' + n + '\nOBJECTIF ' + (n * 50) + (done ? '\nRÉUSSI' : unlocked ? '\nBONUS +100' : '\nVERROUILLÉ');
     btn.disabled = !unlocked;
     btn.classList.toggle('done', done);
   }
@@ -1734,7 +1734,7 @@ function frame(ts) {
   lastTs = ts;
   fpsFrames++; fpsTime += rawDt;
   if (fpsTime >= 0.5) {
-    versionEl.textContent = 'PROTOTYPE v29 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
+    versionEl.textContent = 'PROTOTYPE v30 · ' + Math.round(fpsFrames / fpsTime) + ' FPS';
     fpsFrames = 0; fpsTime = 0;
   }
   update(dt);
@@ -1793,7 +1793,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=29', { updateViaCache: 'none' }).then(reg => {
+  navigator.serviceWorker.register('sw.js?v=30', { updateViaCache: 'none' }).then(reg => {
     const check = () => reg.update().catch(() => {});
     check();
     window.addEventListener('focus', check);

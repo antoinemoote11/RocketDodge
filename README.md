@@ -14,7 +14,7 @@ Ouvrir le lien GitHub Pages sur le téléphone, puis « Ajouter à l'écran
 d'accueil » pour l'installer comme une appli. Fonctionne hors ligne après la
 première visite, mises à jour automatiques.
 
-## Prototype v29
+## Prototype v30
 
 - Écran 9:16, fond étoilé en parallaxe, nébuleuses, lignes de vitesse
 - Fusée pilotée au pouce (déplacement relatif, inclinaison dans les virages)
@@ -144,3 +144,7 @@ objectifs 50 à 500 points, +100 pièces à la première réussite de
 chaque niveau (une seule fois), progression sauvegardée, vitesse
 adaptée par niveau (départ plus rapide, montée douce, plafond loin
 des vitesses du mode Infini), écran de victoire avec niveau suivant.
+
+V30 : correctifs QA visuelle des écrans de modes (boutons INFINI /
+NIVEAUX / RETOUR de même largeur, texte des tuiles de niveaux réduit
+pour ne plus déborder, ligne « BONUS +100 » sur le niveau ouvert).
